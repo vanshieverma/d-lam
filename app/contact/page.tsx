@@ -54,7 +54,7 @@ export default function Contact() {
       <div className="grid md:grid-cols-[1.1fr_0.9fr] gap-16 items-start">
         {/* Left: Contact Form */}
         <Reveal delay={0.1} direction="right" distance={20}>
-          <div className="bg-surface dark:bg-[#1C1A16] border border-line dark:border-[#2D2A24] rounded-xl p-8 shadow-sm">
+          <div className="bg-surface dark:bg-[#1A1F1B] border border-line dark:border-[#38423A] rounded-xl p-8 shadow-sm">
             <h2 className="font-display text-2xl font-semibold text-green dark:text-gold mb-6">Send an enquiry</h2>
             
             <AnimatePresence mode="wait">
@@ -74,7 +74,7 @@ export default function Contact() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Your name"
-                      className="w-full border border-line dark:border-[#2D2A24] rounded px-4 py-3.5 bg-bg/30 dark:bg-[#12110E]/30 focus:bg-surface dark:focus:bg-[#1C1A16] focus:outline-none focus:border-green dark:focus:border-gold text-sm text-ink dark:text-[#E8E2D5] transition-all"
+                      className="w-full border border-line dark:border-[#38423A] rounded px-4 py-3.5 bg-bg/30 dark:bg-[#101310]/30 focus:bg-surface dark:focus:bg-[#1A1F1B] focus:outline-none focus:border-green dark:focus:border-gold text-sm text-ink dark:text-[#EDF2ED] transition-all"
                     />
                   </div>
                   
@@ -86,7 +86,7 @@ export default function Contact() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="Email address"
-                      className="w-full border border-line dark:border-[#2D2A24] rounded px-4 py-3.5 bg-bg/30 dark:bg-[#12110E]/30 focus:bg-surface dark:focus:bg-[#1C1A16] focus:outline-none focus:border-green dark:focus:border-gold text-sm text-ink dark:text-[#E8E2D5] transition-all"
+                      className="w-full border border-line dark:border-[#38423A] rounded px-4 py-3.5 bg-bg/30 dark:bg-[#101310]/30 focus:bg-surface dark:focus:bg-[#1A1F1B] focus:outline-none focus:border-green dark:focus:border-gold text-sm text-ink dark:text-[#EDF2ED] transition-all"
                     />
                     <input
                       type="tel"
@@ -94,7 +94,7 @@ export default function Contact() {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="Phone number"
-                      className="w-full border border-line dark:border-[#2D2A24] rounded px-4 py-3.5 bg-bg/30 dark:bg-[#12110E]/30 focus:bg-surface dark:focus:bg-[#1C1A16] focus:outline-none focus:border-green dark:focus:border-gold text-sm text-ink dark:text-[#E8E2D5] transition-all"
+                      className="w-full border border-line dark:border-[#38423A] rounded px-4 py-3.5 bg-bg/30 dark:bg-[#101310]/30 focus:bg-surface dark:focus:bg-[#1A1F1B] focus:outline-none focus:border-green dark:focus:border-gold text-sm text-ink dark:text-[#EDF2ED] transition-all"
                     />
                   </div>
 
@@ -105,7 +105,7 @@ export default function Contact() {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell us about your project scope, location, and timeline details..."
-                    className="w-full border border-line dark:border-[#2D2A24] rounded px-4 py-3.5 bg-bg/30 dark:bg-[#12110E]/30 focus:bg-surface dark:focus:bg-[#1C1A16] focus:outline-none focus:border-green dark:focus:border-gold text-sm text-ink dark:text-[#E8E2D5] transition-all"
+                    className="w-full border border-line dark:border-[#38423A] rounded px-4 py-3.5 bg-bg/30 dark:bg-[#101310]/30 focus:bg-surface dark:focus:bg-[#1A1F1B] focus:outline-none focus:border-green dark:focus:border-gold text-sm text-ink dark:text-[#EDF2ED] transition-all"
                   />
 
                   <button
@@ -181,8 +181,8 @@ export default function Contact() {
                   <Phone size={18} />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-muted dark:text-[#9A907E] mb-1">Phone</div>
-                  <a href={`tel:${company.phone}`} className="text-ink dark:text-[#E8E2D5] font-medium hover:text-green dark:hover:text-gold transition-colors">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-muted dark:text-[#B9C1BA] mb-1">Phone</div>
+                  <a href={`tel:${company.phone}`} className="text-ink dark:text-[#EDF2ED] font-medium hover:text-green dark:hover:text-gold transition-colors">
                     {company.phone}
                   </a>
                 </div>
@@ -193,8 +193,8 @@ export default function Contact() {
                   <Mail size={18} />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-muted dark:text-[#9A907E] mb-1">Email</div>
-                  <a href={`mailto:${company.email}`} className="text-ink dark:text-[#E8E2D5] font-medium hover:text-green dark:hover:text-gold transition-colors">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-muted dark:text-[#B9C1BA] mb-1">Email</div>
+                  <a href={`mailto:${company.email}`} className="text-ink dark:text-[#EDF2ED] font-medium hover:text-green dark:hover:text-gold transition-colors">
                     {company.email}
                   </a>
                 </div>
@@ -205,8 +205,8 @@ export default function Contact() {
                   <MapPin size={18} />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-muted dark:text-[#9A907E] mb-1">Head Office</div>
-                  <span className="text-muted dark:text-[#9A907E] leading-relaxed block text-sm">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-muted dark:text-[#B9C1BA] mb-1">Head Office</div>
+                  <span className="text-muted dark:text-[#B9C1BA] leading-relaxed block text-sm">
                     {company.address}
                   </span>
                 </div>
@@ -215,7 +215,7 @@ export default function Contact() {
           </div>
 
           {/* Interactive Vector Map Mockup */}
-          <div className="relative aspect-video rounded-xl border border-line dark:border-[#2D2A24] bg-surface/40 dark:bg-[#1C1A16]/40 overflow-hidden shadow-inner group">
+          <div className="relative aspect-video rounded-xl border border-line dark:border-[#38423A] bg-surface/40 dark:bg-[#1A1F1B]/40 overflow-hidden shadow-inner group">
             {/* Map Grid Background */}
             <motion.div
               className="absolute inset-0 origin-center p-4 flex items-center justify-center"
@@ -225,14 +225,14 @@ export default function Contact() {
               {/* Fake abstract road network vector */}
               <svg className="w-full h-full opacity-35" viewBox="0 0 100 100" fill="none" stroke="currentColor">
                 {/* Horizontal main artery */}
-                <path d="M 0 50 Q 50 35 100 50" strokeWidth="2.5" stroke="#6E6656" className="dark:stroke-[#9A907E]" />
+                <path d="M 0 50 Q 50 35 100 50" strokeWidth="2.5" stroke="#6E6656" className="dark:stroke-[#B9C1BA]" />
                 {/* Vertical road */}
-                <path d="M 45 0 Q 55 50 45 100" strokeWidth="2.5" stroke="#6E6656" className="dark:stroke-[#9A907E]" />
+                <path d="M 45 0 Q 55 50 45 100" strokeWidth="2.5" stroke="#6E6656" className="dark:stroke-[#B9C1BA]" />
                 {/* Grid lines */}
-                <circle cx="50" cy="50" r="30" stroke="#DCD3C2" className="dark:stroke-[#2D2A24]" strokeDasharray="3 3" />
-                <circle cx="50" cy="50" r="15" stroke="#DCD3C2" className="dark:stroke-[#2D2A24]" strokeDasharray="3 3" />
-                <path d="M 10 10 L 90 90" stroke="#DCD3C2" className="dark:stroke-[#2D2A24]" strokeWidth="0.5" />
-                <path d="M 90 10 L 10 90" stroke="#DCD3C2" className="dark:stroke-[#2D2A24]" strokeWidth="0.5" />
+                <circle cx="50" cy="50" r="30" stroke="#DCD3C2" className="dark:stroke-[#38423A]" strokeDasharray="3 3" />
+                <circle cx="50" cy="50" r="15" stroke="#DCD3C2" className="dark:stroke-[#38423A]" strokeDasharray="3 3" />
+                <path d="M 10 10 L 90 90" stroke="#DCD3C2" className="dark:stroke-[#38423A]" strokeWidth="0.5" />
+                <path d="M 90 10 L 10 90" stroke="#DCD3C2" className="dark:stroke-[#38423A]" strokeWidth="0.5" />
               </svg>
 
               {/* Pulsing Pin */}
@@ -257,14 +257,14 @@ export default function Contact() {
             <div className="absolute bottom-4 right-4 flex flex-col gap-1.5 z-20">
               <button
                 onClick={() => setMapScale(prev => Math.min(prev + 0.25, 2))}
-                className="w-8 h-8 rounded bg-surface dark:bg-[#1C1A16] hover:bg-bg dark:hover:bg-[#12110E] border border-line dark:border-[#2D2A24] flex items-center justify-center text-green dark:text-gold shadow transition-colors active:scale-95"
+                className="w-8 h-8 rounded bg-surface dark:bg-[#1A1F1B] hover:bg-bg dark:hover:bg-[#101310] border border-line dark:border-[#38423A] flex items-center justify-center text-green dark:text-gold shadow transition-colors active:scale-95"
                 aria-label="Zoom In"
               >
                 <Plus size={14} />
               </button>
               <button
                 onClick={() => setMapScale(prev => Math.max(prev - 0.25, 0.75))}
-                className="w-8 h-8 rounded bg-surface dark:bg-[#1C1A16] hover:bg-bg dark:hover:bg-[#12110E] border border-line dark:border-[#2D2A24] flex items-center justify-center text-green dark:text-gold shadow transition-colors active:scale-95"
+                className="w-8 h-8 rounded bg-surface dark:bg-[#1A1F1B] hover:bg-bg dark:hover:bg-[#101310] border border-line dark:border-[#38423A] flex items-center justify-center text-green dark:text-gold shadow transition-colors active:scale-95"
                 aria-label="Zoom Out"
               >
                 <Minus size={14} />
@@ -272,7 +272,7 @@ export default function Contact() {
             </div>
 
             {/* Compass badge */}
-            <div className="absolute top-4 left-4 bg-surface/80 dark:bg-[#1C1A16]/80 backdrop-blur px-2.5 py-1.5 rounded border border-line dark:border-[#2D2A24] text-[9px] font-semibold text-muted dark:text-[#9A907E]">
+            <div className="absolute top-4 left-4 bg-surface/80 dark:bg-[#1A1F1B]/80 backdrop-blur px-2.5 py-1.5 rounded border border-line dark:border-[#38423A] text-[9px] font-semibold text-muted dark:text-[#B9C1BA]">
               NORTH REGION ARTERY MOCK
             </div>
           </div>

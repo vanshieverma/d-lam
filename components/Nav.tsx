@@ -53,7 +53,7 @@ export default function Nav() {
     <header
       className={`sticky top-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-surface/85 dark:bg-[#12110E]/85 backdrop-blur-md shadow-md border-b border-line dark:border-[#2D2A24] py-4'
+          ? 'bg-surface/85 dark:bg-[#101310]/85 backdrop-blur-md shadow-md border-b border-line dark:border-[#38423A] py-4'
           : 'bg-transparent py-6'
       }`}
     >
@@ -71,7 +71,7 @@ export default function Nav() {
               <li key={link.href} className="relative">
                 <Link
                   href={link.href}
-                  className={`text-ink dark:text-[#E8E2D5] text-[15px] font-medium hover:text-green dark:hover:text-gold transition-colors ${
+                  className={`text-ink dark:text-[#EDF2ED] text-[15px] font-medium hover:text-green dark:hover:text-gold transition-colors ${
                     isActive ? 'text-green dark:text-gold font-semibold' : ''
                   }`}
                 >
@@ -116,7 +116,7 @@ export default function Nav() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden overflow-hidden border-t border-line dark:border-[#2D2A24] bg-surface dark:bg-[#1C1A16]"
+            className="md:hidden overflow-hidden border-t border-line dark:border-[#38423A] bg-surface dark:bg-[#1A1F1B]"
           >
             <motion.ul
               variants={mobileContainerVariants}
@@ -129,7 +129,7 @@ export default function Nav() {
                   <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className={`text-ink dark:text-[#E8E2D5] text-lg font-medium transition-colors hover:text-green dark:hover:text-gold block py-1 ${
+                    className={`text-ink dark:text-[#EDF2ED] text-lg font-medium transition-colors hover:text-green dark:hover:text-gold block py-1 ${
                       pathname === link.href ? 'text-green dark:text-gold font-bold pl-2 border-l-2 border-gold' : ''
                     }`}
                   >
@@ -137,7 +137,7 @@ export default function Nav() {
                   </Link>
                 </motion.li>
               ))}
-              <motion.li variants={mobileItemVariants} className="pt-2 border-t border-line dark:border-[#2D2A24]">
+              <motion.li variants={mobileItemVariants} className="pt-2 border-t border-line dark:border-[#38423A]">
                 <button
                   onClick={() => {
                     setOpen(false);

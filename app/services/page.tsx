@@ -69,7 +69,7 @@ export default function Services() {
       <div className="grid sm:grid-cols-2 gap-8">
         {services.map((service, i) => (
           <Reveal key={service.slug} delay={i * 0.08} scale={true}>
-            <SpotlightCard className="h-full group border border-line/60 dark:border-[#2D2A24] bg-surface dark:bg-[#1C1A16] p-8">
+            <SpotlightCard className="h-full group border border-line/60 dark:border-[#38423A] bg-surface dark:bg-[#1A1F1B] p-8">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                 <div className="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-all duration-300">
                   {getServiceIcon(service.slug)}
@@ -82,16 +82,16 @@ export default function Services() {
               <h2 className="font-display text-2xl font-semibold text-green dark:text-gold mb-3 group-hover:text-gold transition-colors">
                 {service.title}
               </h2>
-              <p className="text-muted dark:text-[#9A907E] leading-relaxed mb-6">
+              <p className="text-muted dark:text-[#B9C1BA] leading-relaxed mb-6">
                 {service.description}
               </p>
 
               {/* Sub capabilities list */}
-              <div className="border-t border-line/50 dark:border-[#2D2A24] pt-6 mt-6">
+              <div className="border-t border-line/50 dark:border-[#38423A] pt-6 mt-6">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-green dark:text-gold mb-3">Core Scope Includes:</h4>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {(serviceDetails[service.slug] || []).map((detail, index) => (
-                    <li key={index} className="text-muted dark:text-[#9A907E] text-xs flex items-start gap-2">
+                    <li key={index} className="text-muted dark:text-[#B9C1BA] text-xs flex items-start gap-2">
                       <CheckCircle className="w-4 h-4 text-gold flex-shrink-0 mt-0.5" />
                       <span>{detail}</span>
                     </li>

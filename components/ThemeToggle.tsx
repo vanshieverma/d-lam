@@ -40,7 +40,7 @@ export default function ThemeToggle() {
   return (
     <motion.button
       onClick={toggleTheme}
-      className="fixed bottom-8 left-8 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-green shadow-lg transition-transform hover:scale-110 active:scale-95 dark:border-[#2D2A24] dark:bg-[#1F1D19] dark:text-gold"
+      className="fixed bottom-8 left-8 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-green shadow-lg transition-transform hover:scale-110 active:scale-95 dark:border-[#38423A] dark:bg-[#1F1D19] dark:text-gold"
       whileHover={{ rotate: 15 }}
       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
       aria-label="Toggle dark mode"

@@ -22,3 +22,78 @@ html {
 .animate-float {
   animation: float 5s ease-in-out infinite;
 }
+
+/* Animated ambient background */
+.ambient-grid {
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: 72px 72px;
+  color: #1f3d2c;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+}
+
+.ambient-vignette {
+  background:
+    radial-gradient(circle at 50% 20%, transparent 0, transparent 35%, rgba(38, 36, 31, 0.025) 100%);
+}
+
+.dark .ambient-grid {
+  color: #9fc7aa;
+}
+
+.dark .ambient-vignette {
+  background:
+    radial-gradient(circle at 50% 20%, transparent 0, transparent 38%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+/* Dark theme contrast pass: keep brand accents, but make body copy and surfaces easier to read. */
+.dark .text-green {
+  color: #d7e8dc !important;
+}
+
+.dark .text-muted {
+  color: #b9c1ba !important;
+}
+
+.dark .bg-surface {
+  background-color: #1a1f1b !important;
+}
+
+.dark .bg-bg {
+  background-color: #101310 !important;
+}
+
+.dark .border-line {
+  border-color: #38423a !important;
+}
+
+.dark .text-ink {
+  color: #edf2ed !important;
+}
+
+/* Improve the common dark cards/fields that use explicit legacy colors. */
+.dark [class*="dark\\:bg-\\[\\#1A1F1B\\]"] {
+  background-color: #1a1f1b !important;
+}
+
+.dark [class*="dark\\:bg-\\[\\#101310\\]"] {
+  background-color: #101310 !important;
+}
+
+.dark [class*="dark\\:border-\\[\\#38423A\\]"] {
+  border-color: #38423a !important;
+}
+
+.dark [class*="dark\\:text-\\[\\#B9C1BA\\]"] {
+  color: #b9c1ba !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .ambient-grid,
+  .ambient-vignette {
+    animation: none !important;
+  }
+}

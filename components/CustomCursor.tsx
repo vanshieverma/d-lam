@@ -1,18 +1,19 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 export default function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const hoveredRef = useRef(false);
 
   // Position motion values
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  // Smooth trail for outer circle
-  const springConfig = { damping: 40, stiffness: 400, mass: 0.4 };
+  // Smooth trail for outer circle - optimized config for a much lighter/snappier feel
+  const springConfig = { damping: 45, stiffness: 650, mass: 0.2 };
   const ringX = useSpring(cursorX, springConfig);
   const ringY = useSpring(cursorY, springConfig);
 
@@ -37,15 +38,16 @@ export default function CustomCursor() {
       const isButton = target.tagName === 'BUTTON' || target.closest('button');
       const isInteractive = target.classList.contains('cursor-pointer') || target.closest('[role="button"]');
 
-      if (isLink || isButton || isInteractive) {
-        setHovered(true);
-      } else {
-        setHovered(false);
+      const shouldHover = !!(isLink || isButton || isInteractive);
+      // Only trigger React state updates when the hover state actually changes
+      if (shouldHover !== hoveredRef.current) {
+        hoveredRef.current = shouldHover;
+        setHovered(shouldHover);
       }
     };
 
-    window.addEventListener('mousemove', moveCursor);
-    window.addEventListener('mouseover', handleMouseOver);
+    window.addEventListener('mousemove', moveCursor, { passive: true });
+    window.addEventListener('mouseover', handleMouseOver, { passive: true });
 
     // Hide original cursor
     document.body.style.cursor = 'none';
@@ -63,21 +65,33 @@ export default function CustomCursor() {
     <>
       {/* Inner Dot */}
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-50 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-green"
-        style={{ x: cursorX, y: cursorY }}
+        className="pointer-events-none fixed left-0 top-0 z-50 h-2 w-2 rounded-full bg-green"
+        style={{
+          x: cursorX,
+          y: cursorY,
+          left: -4,
+          top: -4,
+        }}
       />
-      {/* Trailing Ring */}
+      {/* Trailing Ring - animated using scale instead of width/height to avoid layout reflows */}
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-50 -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold"
+        className="pointer-events-none fixed left-0 top-0 z-50 rounded-full border border-gold"
+        style={{
+          x: ringX,
+          y: ringY,
+          width: 24,
+          height: 24,
+          left: -12,
+          top: -12,
+        }}
         animate={{
-          width: hovered ? 46 : 24,
-          height: hovered ? 46 : 24,
+          scale: hovered ? 1.917 : 1, // 46px / 24px = 1.9167
           backgroundColor: hovered ? 'rgba(176, 141, 61, 0.08)' : 'rgba(176, 141, 61, 0)',
           borderColor: hovered ? '#1F3D2C' : '#B08D3D',
         }}
         transition={{ type: 'spring', stiffness: 450, damping: 28 }}
-        style={{ x: ringX, y: ringY }}
       />
     </>
   );
 }
+

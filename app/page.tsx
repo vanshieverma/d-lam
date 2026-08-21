@@ -1,5 +1,6 @@
 'use client';
 
+import { useRef } from 'react';
 import Link from 'next/link';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { Milestone, Factory, Building2, Layers, ArrowUpRight, ChevronDown } from 'lucide-react';
@@ -31,6 +32,8 @@ const getServiceIcon = (slug: string) => {
 export default function Home() {
   const featuredProjects = projects.slice(0, 3);
 
+  const tiltBoundsRef = useRef<{ left: number; top: number; width: number; height: number } | null>(null);
+
   // 3D Parallax Tilt coordinates
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
@@ -38,16 +41,25 @@ export default function Home() {
   const rotateY = useTransform(tiltX, [-300, 300], [-8, 8]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const x = e.clientX - rect.left - width / 2;
-    const y = e.clientY - rect.top - height / 2;
+    if (!tiltBoundsRef.current) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      tiltBoundsRef.current = {
+        left: rect.left + window.scrollX,
+        top: rect.top + window.scrollY,
+        width: rect.width,
+        height: rect.height,
+      };
+    }
+    const pageX = e.pageX;
+    const pageY = e.pageY;
+    const x = pageX - tiltBoundsRef.current.left - tiltBoundsRef.current.width / 2;
+    const y = pageY - tiltBoundsRef.current.top - tiltBoundsRef.current.height / 2;
     tiltX.set(x);
     tiltY.set(y);
   };
 
   const handleMouseLeave = () => {
+    tiltBoundsRef.current = null;
     tiltX.set(0);
     tiltY.set(0);
   };
@@ -55,7 +67,7 @@ export default function Home() {
   return (
     <>
       {/* HERO — animates in on load (mode="load"), staggered line by line */}
-      <section className="bg-surface dark:bg-[#1C1A16] border-y border-line dark:border-[#2D2A24] overflow-hidden relative min-h-[85vh] flex items-center">
+      <section className="bg-surface/92 dark:bg-[#1A1F1B]/94 border-y border-line dark:border-[#38423A] overflow-hidden relative min-h-[85vh] flex items-center">
         {/* Soft Background Aura */}
         <div className="absolute top-1/4 right-1/4 w-[40vw] h-[40vw] rounded-full bg-gradient-to-br from-gold/5 to-green/5 blur-3xl pointer-events-none" />
 
@@ -117,7 +129,7 @@ export default function Home() {
 
               {/* Float Badge */}
               <motion.div
-                className="absolute bottom-5 left-5 z-20 bg-surface/90 dark:bg-[#1C1A16]/90 backdrop-blur-md px-4 py-3 rounded border border-line dark:border-[#2D2A24] shadow-lg"
+                className="absolute bottom-5 left-5 z-20 bg-surface/90 dark:bg-[#1A1F1B]/90 backdrop-blur-md px-4 py-3 rounded border border-line dark:border-[#38423A] shadow-lg"
                 style={{ translateZ: 30 }}
                 whileHover={{ scale: 1.05 }}
               >
@@ -188,7 +200,7 @@ export default function Home() {
       </section>
 
       {/* FEATURED PROJECTS — image zooms on hover, card lifts */}
-      <section className="bg-surface dark:bg-[#1C1A16] border-y border-line dark:border-[#2D2A24] relative">
+      <section className="bg-surface/92 dark:bg-[#1A1F1B]/94 border-y border-line dark:border-[#38423A] relative">
         <div className="max-w-6xl mx-auto px-8 py-28">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
@@ -219,7 +231,7 @@ export default function Home() {
                 <motion.div whileHover={{ y: -8 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}>
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="rounded-lg overflow-hidden border border-line dark:border-[#2D2A24] bg-bg dark:bg-[#12110E] block hover:shadow-2xl transition-all group duration-300"
+                    className="rounded-lg overflow-hidden border border-line dark:border-[#38423A] bg-bg dark:bg-[#101310] block hover:shadow-2xl transition-all group duration-300"
                   >
                     <ImageReveal
                       src={project.photos[0]}
@@ -234,7 +246,7 @@ export default function Home() {
                         {project.category}
                       </div>
                       <h3 className="font-display text-xl font-semibold text-green dark:text-gold mb-2 group-hover:text-gold transition-colors">{project.name}</h3>
-                      <div className="text-muted dark:text-[#9A907E] text-xs flex items-center justify-between border-t border-line/45 dark:border-[#2D2A24]/65 pt-4 mt-4">
+                      <div className="text-muted dark:text-[#9A907E] text-xs flex items-center justify-between border-t border-line/45 dark:border-[#38423A]/65 pt-4 mt-4">
                         <span>{project.location}</span>
                         <span className="font-semibold text-gold">{project.year}</span>
                       </div>

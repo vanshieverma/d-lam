@@ -8,6 +8,7 @@ import CustomCursor from '@/components/CustomCursor';
 import InteractiveQuoteModal from '@/components/InteractiveQuoteModal';
 import BackToTop from '@/components/BackToTop';
 import ThemeToggle from '@/components/ThemeToggle';
+import AmbientBackground from '@/components/AmbientBackground';
 import { company } from '@/data/company';
 
 const fraunces = Fraunces({
@@ -32,15 +33,18 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${fraunces.variable} ${sourceSans.variable} font-body bg-bg text-ink relative min-h-screen dark:bg-[#12110E] dark:text-[#E8E2D5]`}>
+      <body className={`${fraunces.variable} ${sourceSans.variable} font-body bg-bg text-ink relative min-h-screen transition-colors duration-700 dark:bg-[#101310] dark:text-[#E8EDE6]`}>
+        {/* Animated ambient layer stays behind every page */}
+        <AmbientBackground />
+
         {/* Custom Custom Cursor Trail */}
         <CustomCursor />
-        
+
         {/* Navigation Bar */}
         <Nav />
-        
+
         {/* Main Content Pages */}
-        {children}
+        <div className="relative z-10">{children}</div>
         
         {/* Global Floating Actions */}
         <WhatsAppButton />

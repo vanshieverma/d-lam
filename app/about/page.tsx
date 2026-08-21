@@ -91,11 +91,11 @@ export default function About() {
           <p className="text-muted text-sm mt-1">Our path to engineering leadership</p>
         </Reveal>
 
-        <div className="relative border-l border-line/80 dark:border-[#2D2A24] ml-4 md:ml-32 space-y-12">
+        <div className="relative border-l border-line/80 dark:border-[#38423A] ml-4 md:ml-32 space-y-12">
           {milestones.map((milestone, i) => (
             <Reveal key={milestone.year} delay={i * 0.12} direction="left" distance={24} className="relative pl-8 md:pl-12">
               {/* Dot */}
-              <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gold border-4 border-bg dark:border-[#12110E]" />
+              <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gold border-4 border-bg dark:border-[#101310]" />
               
               <div className="grid md:grid-cols-[100px_1fr] gap-2 md:gap-8 items-start">
                 <div className="font-display text-2xl font-bold text-gold md:text-right leading-none md:-ml-32 md:pr-8">

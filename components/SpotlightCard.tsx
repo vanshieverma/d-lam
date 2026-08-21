@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, useMotionValue, useMotionTemplate } from 'framer-motion';
-import { MouseEvent } from 'react';
+import { MouseEvent, useRef } from 'react';
 
 type SpotlightCardProps = {
   children: React.ReactNode;
@@ -16,17 +16,38 @@ export default function SpotlightCard({
 }: SpotlightCardProps) {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
+  const boundsRef = useRef<{ left: number; top: number } | null>(null);
 
-  function handleMouseMove({ currentTarget, clientX, clientY }: MouseEvent) {
-    const { left, top } = currentTarget.getBoundingClientRect();
-    mouseX.set(clientX - left);
-    mouseY.set(clientY - top);
+  function handleMouseEnter(e: MouseEvent<HTMLDivElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    boundsRef.current = {
+      left: rect.left + window.scrollX,
+      top: rect.top + window.scrollY,
+    };
+  }
+
+  function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
+    if (!boundsRef.current) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      boundsRef.current = {
+        left: rect.left + window.scrollX,
+        top: rect.top + window.scrollY,
+      };
+    }
+    mouseX.set(e.pageX - boundsRef.current.left);
+    mouseY.set(e.pageY - boundsRef.current.top);
+  }
+
+  function handleMouseLeave() {
+    boundsRef.current = null;
   }
 
   return (
     <div
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
-      className={`group relative overflow-hidden rounded-md border border-line dark:border-[#2D2A24] bg-surface dark:bg-[#1C1A16] p-7 transition-shadow duration-300 hover:shadow-xl ${className}`}
+      onMouseLeave={handleMouseLeave}
+      className={`group relative overflow-hidden rounded-md border border-line/80 dark:border-[#38423A] bg-surface dark:bg-[#1A1F1B] p-7 transition-shadow duration-300 hover:shadow-xl ${className}`}
     >
       {/* Dynamic Cursor Light Spotlight */}
       <motion.div
