@@ -13,6 +13,7 @@ export const company = {
     linkedin: 'https://linkedin.com/company/d-lam-infra',
     instagram: 'https://instagram.com/d_lam_infra',
   },
+  web3FormsAccessKey: '', // Get a free access key from https://web3forms.com to enable real email notifications
 };
 
 // Stats bar on the homepage.

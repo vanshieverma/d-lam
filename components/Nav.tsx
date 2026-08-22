@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { company } from '@/data/company';
-import { openQuoteModal } from '@/components/InteractiveQuoteModal';
+import { openEnquiryModal } from '@/components/InteractiveQuoteModal';
 
 const links = [
   { href: '/about', label: 'About' },
@@ -91,10 +91,10 @@ export default function Nav() {
 
         {/* CTA Button */}
         <button
-          onClick={openQuoteModal}
+          onClick={openEnquiryModal}
           className="hidden md:inline-block bg-green dark:bg-gold text-white px-5 py-2.5 rounded text-sm font-semibold hover:bg-green-dark dark:hover:bg-gold/90 hover:scale-[1.03] active:scale-[0.97] transition-all"
         >
-          Get a Quote
+          Send Enquiry
         </button>
 
         {/* Mobile menu toggle */}
@@ -141,11 +141,11 @@ export default function Nav() {
                 <button
                   onClick={() => {
                     setOpen(false);
-                    openQuoteModal();
+                    openEnquiryModal();
                   }}
                   className="text-green dark:text-gold font-semibold text-lg text-left w-full flex items-center justify-between group py-1"
                 >
-                  <span>Get a Quote</span>
+                  <span>Send Enquiry</span>
                   <span className="transition-transform group-hover:translate-x-1.5">→</span>
                 </button>
               </motion.li>

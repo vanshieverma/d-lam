@@ -13,22 +13,8 @@ import TextReveal from '@/components/TextReveal';
 import SpotlightCard from '@/components/SpotlightCard';
 import AnimatedStat from '@/components/AnimatedStat';
 import AmbientBackground from '@/components/AmbientBackground';
+import ServicesStackedCards from '@/components/ServicesStackedCards';
 
-// Lucide Icon mapper for services
-const getServiceIcon = (slug: string) => {
-  switch (slug) {
-    case 'custom-home-building':
-      return <HomeIcon className="w-6 h-6 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
-    case 'residential-sales':
-      return <Building className="w-6 h-6 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
-    case 'commercial-offices':
-      return <Building2 className="w-6 h-6 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
-    case 'retail-shops':
-      return <Store className="w-6 h-6 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
-    default:
-      return <Building className="w-6 h-6 text-gold" />;
-  }
-};
 
 export default function Home() {
   const featuredProjects = projects.slice(0, 3);
@@ -186,19 +172,9 @@ export default function Home() {
           </Reveal>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
-          {services.map((service, i) => (
-            <Reveal key={service.slug} delay={i * 0.08} scale={true} className="h-full">
-              <SpotlightCard className="h-full group cursor-pointer border border-line/60 hover:border-gold/30">
-                <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mb-6 text-gold group-hover:bg-gold group-hover:text-white transition-colors duration-300">
-                  {getServiceIcon(service.slug)}
-                </div>
-                <h3 className="font-display text-xl font-semibold text-green mb-3 transition-colors group-hover:text-gold">{service.title}</h3>
-                <p className="text-muted text-sm leading-relaxed">{service.description}</p>
-              </SpotlightCard>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={0.12} scale={true} className="w-full">
+          <ServicesStackedCards />
+        </Reveal>
       </section>
 
       {/* FEATURED PROJECTS — image zooms on hover, card lifts */}
@@ -276,12 +252,12 @@ export default function Home() {
               <button
                 onClick={() => {
                   if (typeof window !== 'undefined') {
-                    window.dispatchEvent(new CustomEvent('open-quote-modal'));
+                    window.dispatchEvent(new CustomEvent('open-enquiry-modal'));
                   }
                 }}
                 className="bg-gold hover:bg-gold/90 text-white shadow-lg px-9 py-4 rounded font-semibold text-sm transition-all"
               >
-                Request a Quote
+                Send Enquiry
               </button>
             </motion.div>
           </div>

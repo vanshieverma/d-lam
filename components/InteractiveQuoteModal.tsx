@@ -2,13 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, Check } from 'lucide-react';
+import { X, Send } from 'lucide-react';
 import { company } from '@/data/company';
 
 // Custom event trigger helper
-export function openQuoteModal() {
+export function openEnquiryModal() {
   if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('open-quote-modal'));
+    window.dispatchEvent(new CustomEvent('open-enquiry-modal'));
   }
 }
 
@@ -16,6 +16,7 @@ export default function InteractiveQuoteModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   // Listen for the custom open event
   useEffect(() => {
@@ -23,21 +24,73 @@ export default function InteractiveQuoteModal() {
       setIsOpen(true);
       setIsSuccess(false);
       setIsSubmitting(false);
+      setError(null);
     };
-    window.addEventListener('open-quote-modal', handleOpen);
-    return () => window.removeEventListener('open-quote-modal', handleOpen);
+    window.addEventListener('open-enquiry-modal', handleOpen);
+    return () => window.removeEventListener('open-enquiry-modal', handleOpen);
   }, []);
 
-  // Form submission handler
+  // Form submission handler using Web3Forms
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setError(null);
 
-    // Mock API call delay
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get('name') as string;
+    const email = formData.get('email') as string;
+    const phone = formData.get('phone') as string;
+    const category = formData.get('category') as string;
+    const message = formData.get('message') as string;
 
-    setIsSubmitting(false);
-    setIsSuccess(true);
+    // Send to Web3Forms if access key is set
+    if (company.web3FormsAccessKey) {
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: company.web3FormsAccessKey,
+            name,
+            email,
+            phone,
+            category,
+            message,
+            subject: `New Enquiry from ${name} - D Lam Infra`,
+            from_name: 'D Lam Infra Website',
+          }),
+        });
+
+        const result = await response.json();
+        if (response.ok && result.success) {
+          setIsSuccess(true);
+        } else {
+          throw new Error(result.message || 'Failed to submit enquiry.');
+        }
+      } catch (err: any) {
+        console.error('Enquiry submission error:', err);
+        setError(err.message || 'Could not send enquiry. Please try again.');
+      } finally {
+        setIsSubmitting(false);
+      }
+    } else {
+      // Mock / fallback warning in console for local developers
+      console.warn(
+        '%c[D Lam Infra] Web3Forms Access Key is not configured in `data/company.ts`.\n' +
+        'Submission was mocked. To receive actual emails:\n' +
+        '1. Get a free key at https://web3forms.com\n' +
+        '2. Set the key in the `web3FormsAccessKey` property of `company` in `data/company.ts`.',
+        'color: #d4af37; font-weight: bold; font-size: 13px;'
+      );
+
+      // Simulation delay
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+      setIsSubmitting(false);
+      setIsSuccess(true);
+    }
   };
 
   return (
@@ -66,8 +119,8 @@ export default function InteractiveQuoteModal() {
             {/* Header */}
             <div className="bg-green dark:bg-gold text-white px-6 py-5 flex items-center justify-between border-b border-line dark:border-[#2D2A24]">
               <div>
-                <h3 className="font-display text-xl font-semibold">Request a Quote</h3>
-                <p className="text-white/70 text-xs mt-0.5">Let's discuss your project scope and timelines</p>
+                <h3 className="font-display text-xl font-semibold">Send Enquiry</h3>
+                <p className="text-white/70 text-xs mt-0.5">Let's discuss your project scope, design, and ideas</p>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
@@ -89,12 +142,19 @@ export default function InteractiveQuoteModal() {
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                   >
+                    {error && (
+                      <div className="p-3 bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs rounded text-center">
+                        {error}
+                      </div>
+                    )}
+
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-muted dark:text-[#9A907E] mb-1.5">
                         Your Name *
                       </label>
                       <input
                         type="text"
+                        name="name"
                         required
                         placeholder="John Doe"
                         className="w-full rounded border border-line dark:border-[#2D2A24] bg-surface dark:bg-[#1C1A16] px-4 py-2.5 text-sm text-ink dark:text-[#E8E2D5] outline-none transition-all focus:border-green dark:focus:border-gold"
@@ -108,6 +168,7 @@ export default function InteractiveQuoteModal() {
                         </label>
                         <input
                           type="email"
+                          name="email"
                           required
                           placeholder="john@example.com"
                           className="w-full rounded border border-line dark:border-[#2D2A24] bg-surface dark:bg-[#1C1A16] px-4 py-2.5 text-sm text-ink dark:text-[#E8E2D5] outline-none transition-all focus:border-green dark:focus:border-gold"
@@ -119,6 +180,7 @@ export default function InteractiveQuoteModal() {
                         </label>
                         <input
                           type="tel"
+                          name="phone"
                           placeholder="+91 98765 43210"
                           className="w-full rounded border border-line dark:border-[#2D2A24] bg-surface dark:bg-[#1C1A16] px-4 py-2.5 text-sm text-ink dark:text-[#E8E2D5] outline-none transition-all focus:border-green dark:focus:border-gold"
                         />
@@ -129,12 +191,15 @@ export default function InteractiveQuoteModal() {
                       <label className="block text-xs font-semibold uppercase tracking-wider text-muted dark:text-[#9A907E] mb-1.5">
                         Project Category
                       </label>
-                      <select className="w-full rounded border border-line dark:border-[#2D2A24] bg-surface dark:bg-[#1C1A16] px-4 py-2.5 text-sm text-ink dark:text-[#E8E2D5] outline-none transition-all focus:border-green dark:focus:border-gold">
-                        <option>Roads & Highways</option>
-                        <option>Industrial Shells & Warehouse</option>
-                        <option>Civil & Commercial Structural</option>
-                        <option>Site Development & Utility</option>
-                        <option>Other / Custom Infrastructure</option>
+                      <select
+                        name="category"
+                        className="w-full rounded border border-line dark:border-[#2D2A24] bg-surface dark:bg-[#1C1A16] px-4 py-2.5 text-sm text-ink dark:text-[#E8E2D5] outline-none transition-all focus:border-green dark:focus:border-gold"
+                      >
+                        <option>Custom Home Construction</option>
+                        <option>Turnkey Homes for Sale</option>
+                        <option>Commercial & Offices</option>
+                        <option>Retail Stores & Shops</option>
+                        <option>Other / Custom Construction</option>
                       </select>
                     </div>
 
@@ -143,6 +208,7 @@ export default function InteractiveQuoteModal() {
                         Message / Scope details *
                       </label>
                       <textarea
+                        name="message"
                         required
                         rows={4}
                         placeholder="Describe the scope, square footage, locations, and approximate timelines..."
@@ -163,7 +229,7 @@ export default function InteractiveQuoteModal() {
                       ) : (
                         <>
                           <Send size={15} />
-                          Submit Request
+                          Send Enquiry
                         </>
                       )}
                     </button>
@@ -196,9 +262,9 @@ export default function InteractiveQuoteModal() {
                       </motion.svg>
                     </div>
 
-                    <h4 className="font-display text-2xl font-bold text-green dark:text-gold mb-2">Request Submitted!</h4>
+                    <h4 className="font-display text-2xl font-bold text-green dark:text-gold mb-2">Enquiry Submitted!</h4>
                     <p className="text-muted dark:text-[#9A907E] text-sm max-w-sm mx-auto px-4 mb-6">
-                      Thank you for reaching out. A representative from {company.name} will review your message and contact you within 24 hours.
+                      Thank you for reaching out. A representative from {company.name} will review your enquiry and contact you within 24 hours.
                     </p>
 
                     <button

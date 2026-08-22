@@ -9,6 +9,7 @@ import Reveal from '@/components/Reveal';
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   
   // Interactive Map State
   const [mapScale, setMapScale] = useState(1);
@@ -28,13 +29,58 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setError(null);
 
-    // Mock API submission delay
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    // Send to Web3Forms if access key is set
+    if (company.web3FormsAccessKey) {
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: company.web3FormsAccessKey,
+            name: formData.name,
+            email: formData.email,
+            phone: formData.phone,
+            message: formData.message,
+            category: 'Contact Page Inquiry',
+            subject: `New Enquiry from ${formData.name} - D Lam Infra`,
+            from_name: 'D Lam Infra Contact Page',
+          }),
+        });
 
-    setIsSubmitting(false);
-    setIsSuccess(true);
-    setFormData({ name: '', email: '', phone: '', message: '' });
+        const result = await response.json();
+        if (response.ok && result.success) {
+          setIsSuccess(true);
+          setFormData({ name: '', email: '', phone: '', message: '' });
+        } else {
+          throw new Error(result.message || 'Failed to submit enquiry.');
+        }
+      } catch (err: any) {
+        console.error('Enquiry submission error:', err);
+        setError(err.message || 'Could not send enquiry. Please try again.');
+      } finally {
+        setIsSubmitting(false);
+      }
+    } else {
+      // Mock / fallback warning in console for local developers
+      console.warn(
+        '%c[D Lam Infra] Web3Forms Access Key is not configured in `data/company.ts`.\n' +
+        'Submission was mocked. To receive actual emails:\n' +
+        '1. Get a free key at https://web3forms.com\n' +
+        '2. Set the key in the `web3FormsAccessKey` property of `company` in `data/company.ts`.',
+        'color: #d4af37; font-weight: bold; font-size: 13px;'
+      );
+
+      // Simulation delay
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+      setIsSubmitting(false);
+      setIsSuccess(true);
+      setFormData({ name: '', email: '', phone: '', message: '' });
+    }
   };
 
   return (
@@ -66,6 +112,12 @@ export default function Contact() {
                   initial={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                 >
+                  {error && (
+                    <div className="p-3 bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs rounded text-center">
+                      {error}
+                    </div>
+                  )}
+                  
                   <div className="relative">
                     <input
                       type="text"
