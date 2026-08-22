@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import Link from 'next/link';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
-import { Milestone, Factory, Building2, Layers, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { Home as HomeIcon, Building, Building2, Store, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { company, stats } from '@/data/company';
 import { services } from '@/data/services';
 import { projects } from '@/data/projects';
@@ -17,16 +17,16 @@ import AmbientBackground from '@/components/AmbientBackground';
 // Lucide Icon mapper for services
 const getServiceIcon = (slug: string) => {
   switch (slug) {
-    case 'road-highway':
-      return <Milestone className="w-6 h-6 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
-    case 'industrial-builds':
-      return <Factory className="w-6 h-6 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
-    case 'civil-structural':
+    case 'custom-home-building':
+      return <HomeIcon className="w-6 h-6 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
+    case 'residential-sales':
+      return <Building className="w-6 h-6 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
+    case 'commercial-offices':
       return <Building2 className="w-6 h-6 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
-    case 'site-development':
-      return <Layers className="w-6 h-6 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
+    case 'retail-shops':
+      return <Store className="w-6 h-6 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
     default:
-      return <Layers className="w-6 h-6 text-gold" />;
+      return <Building className="w-6 h-6 text-gold" />;
   }
 };
 
@@ -88,7 +88,7 @@ export default function Home() {
             
             <Reveal mode="load" delay={0.5} distance={16}>
               <p className="text-muted text-lg mb-9 max-w-md">
-                D Lam Infra builds heavy civil roadways, high-strength pre-engineered industrial shells, and premium commercial facilities across Punjab.
+                D Lam Infra constructs premium custom-designed houses, turnkey builder floors, corporate offices, and retail market shops across Punjab.
               </p>
             </Reveal>
             
@@ -123,8 +123,8 @@ export default function Home() {
               <div className="absolute inset-0 border border-gold/15 rounded-lg z-0 pointer-events-none translate-x-3 translate-y-3" />
               
               <ImageReveal
-                src="/images/hero_infra.jpg"
-                alt="Modern highway bridge construction"
+                src="/images/hero_residential.jpg"
+                alt="Modern luxury house construction by D Lam Infra"
                 aspectClassName="aspect-[1/1.05]"
                 direction="left"
               />

@@ -25,9 +25,9 @@ const coreValues = [
 ];
 
 const milestones = [
-  { year: '2026', title: 'Incorporation & Launch', desc: 'D Lam Infra founded in Punjab to serve highway networks and heavy industrial shell contracts.' },
-  { year: '2027', title: 'Asset Scaling', desc: 'Procuring state-of-the-art concrete batching systems and paving fleets to accelerate roadways.' },
-  { year: '2028', title: 'Statewide Leadership', desc: 'Expanding coverage across neighboring states and establishing local logistical warehousing hubs.' },
+  { year: '2026', title: 'Incorporation & Launch', desc: 'D Lam Infra founded in Punjab, delivering bespoke custom villas and premium builder floor structures.' },
+  { year: '2027', title: 'Residential Scaling', desc: 'Expanding custom turnkey villa building services and commercial retail complexes across Mohali and Ludhiana.' },
+  { year: '2028', title: 'Market Leadership', desc: 'Establishing ourselves as the premier builder-floors developer and commercial space construction partner in Punjab.' },
 ];
 
 export default function About() {
@@ -60,10 +60,10 @@ export default function About() {
           <div>
             <h2 className="font-display text-2xl font-semibold text-green mb-5">Our Story</h2>
             <p className="text-muted text-base leading-relaxed mb-5">
-              Founded in Punjab in {company.foundedYear}, {company.name} represents a modern approach to regional engineering. Recognizing the rapid industrialization of northern India and the critical need for robust logistics networks, we established a dedicated firm capable of handling heavy-load logistics warehouse shells, commercial plazas, and roadway projects.
+              Founded in Punjab in August {company.foundedYear}, {company.name} represents a premium approach to regional residential and commercial construction. Although newly incorporated, our founders bring over 15+ years of combined experience in delivering high-end custom homes, builder floors, corporate offices, and local retail shops.
             </p>
             <p className="text-muted text-base leading-relaxed">
-              Our leadership combines veteran civil execution experience with state-of-the-art technological planning tools. By utilizing advanced structural analysis and automated concrete mixing fleets, we guarantee projects that stand as resilient pillars of community growth.
+              Our team combines deep expertise in structural safety and quality finishings with modern planning tools. Whether building a custom dream home on commission, creating ready-to-move builder floors for purchase, or constructing commercial shop complexes, we are committed to craftsmanship, transparency, and timely execution.
             </p>
           </div>
         </Reveal>

@@ -9,23 +9,23 @@ export type Service = {
 // based on common infra/construction categories, not confirmed for D Lam Infra.
 export const services: Service[] = [
   {
-    slug: 'road-highway',
-    title: 'Road & Highway',
-    description: 'Construction and maintenance for state and national highway stretches.',
+    slug: 'custom-home-building',
+    title: 'Custom Home Construction',
+    description: 'Bespoke residential solutions. We build custom luxury villas and houses on contract, handling everything from architectural planning to the final finishing touches.',
   },
   {
-    slug: 'industrial-builds',
-    title: 'Industrial Builds',
-    description: 'Factory shells, warehouses and heavy-load structural work.',
+    slug: 'residential-sales',
+    title: 'Turnkey Homes for Sale',
+    description: 'High-quality modern builder floors and independent houses fully constructed by our team using premium materials and offered ready for immediate purchase.',
   },
   {
-    slug: 'civil-structural',
-    title: 'Civil & Structural',
-    description: 'Commercial and institutional buildings from foundation to finish.',
+    slug: 'commercial-offices',
+    title: 'Commercial & Offices',
+    description: 'Design and civil construction of premium corporate offices, business plazas, and workspace environments designed for productivity.',
   },
   {
-    slug: 'site-development',
-    title: 'Site Development',
-    description: 'Grading, drainage and utility groundwork for large sites.',
+    slug: 'retail-shops',
+    title: 'Retail Stores & Shops',
+    description: 'Highly functional retail showrooms, market shops, and local shopping complexes designed to maximize consumer engagement.',
   },
 ];

@@ -2,7 +2,7 @@
 export const company = {
   name: 'D Lam Infra',
   legalName: 'D Lam Infra Private Limited',
-  tagline: 'Precision Engineering. Dynamic Infrastructure. Sustainable Futures.',
+  tagline: 'Crafting Premium Homes. Inspiring Commercial Spaces. Built to Last.',
   foundedYear: 2026,
   phone: '+91 98765 43210',
   email: 'info@dlaminfra.com',
@@ -16,12 +16,11 @@ export const company = {
 };
 
 // Stats bar on the homepage.
-// Since the company is newly incorporated, avoid inflating "years in operation."
-// Led by founders' combined experience and projected contract sizes.
+// Highlighting founders' combined experience and key residential/commercial milestones.
 export const stats = [
-  { label: 'Founded', value: '2026' },
-  { label: 'Project Portfolio', value: '₹420Cr+' }, // active projects value
-  { label: 'Highway Stretch', value: '14Km+' },     // bypass project
-  { label: 'Industrial Space', value: '120k SqFt' }, // warehouse project
+  { label: 'Combined Experience', value: '15+ Yrs' },
+  { label: 'Premium Homes', value: '25+' },        // Custom and turnkey homes built/sold
+  { label: 'Retail & Shops', value: '15+' },         // Shops, stores, and retail spaces
+  { label: 'Commercial Build', value: '120k SqFt' }, // Total commercial square footage built
 ];
 

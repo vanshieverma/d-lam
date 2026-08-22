@@ -4,49 +4,49 @@ import { motion } from 'framer-motion';
 import { services } from '@/data/services';
 import Reveal from '@/components/Reveal';
 import SpotlightCard from '@/components/SpotlightCard';
-import { Milestone, Factory, Building2, Layers, CheckCircle } from 'lucide-react';
+import { Home, Building, Building2, Store, CheckCircle } from 'lucide-react';
 
 // Icon mapper
 const getServiceIcon = (slug: string) => {
   switch (slug) {
-    case 'road-highway':
-      return <Milestone className="w-7 h-7 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
-    case 'industrial-builds':
-      return <Factory className="w-7 h-7 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
-    case 'civil-structural':
+    case 'custom-home-building':
+      return <Home className="w-7 h-7 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
+    case 'residential-sales':
+      return <Building className="w-7 h-7 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
+    case 'commercial-offices':
       return <Building2 className="w-7 h-7 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
-    case 'site-development':
-      return <Layers className="w-7 h-7 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
+    case 'retail-shops':
+      return <Store className="w-7 h-7 text-gold group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />;
     default:
-      return <Layers className="w-7 h-7 text-gold" />;
+      return <Building className="w-7 h-7 text-gold" />;
   }
 };
 
 // Granular execution lists for professional copy detail
 const serviceDetails: Record<string, string[]> = {
-  'road-highway': [
-    'National & State Highway Paving',
-    'Asphalt & Concrete Road Construction',
-    'Interchanges & Bridges Civil Works',
-    'High-Visibility Road Safety Markings',
+  'custom-home-building': [
+    'Bespoke Villa Construction',
+    'Turnkey Contract Building',
+    'Architectural Design & Planning',
+    'Premium Plumbing & Electrical Layouts',
   ],
-  'industrial-builds': [
-    'Pre-Engineered Steel Structures (PEB)',
-    'High-Strength Heavy Load Concrete Floors',
-    'Industrial Warehouse & Factory Shells',
-    'Active Vent & Rainwater Piping Systems',
+  'residential-sales': [
+    'Luxury Builder Floors',
+    'Ready-to-Move-In Houses',
+    'High-End Interior Finishings',
+    'Independent Parking & Utilities',
   ],
-  'civil-structural': [
-    'Commercial Office Plazas',
-    'Institutional Blocks & Complexes',
-    'Glass Curtain Walls & Concrete Columns',
-    'Sub-Level Parking & Retaining Walls',
+  'commercial-offices': [
+    'Corporate Office Plazas',
+    'Business Centers & Hubs',
+    'Structural Concrete Framing',
+    'Energy-Efficient Glass Curtain Walls',
   ],
-  'site-development': [
-    'Heavy Machinery Grading & Excavation',
-    'Utility Mains Trenching & Layout',
-    'Drainage Channels & Culverts',
-    'Erosion Controls & Retaining Fences',
+  'retail-shops': [
+    'Boutique Showrooms & Outlets',
+    'Local Market Shop Construction',
+    'Shopping Plaza Civil Works',
+    'Modular Store Frontages',
   ],
 };
 
