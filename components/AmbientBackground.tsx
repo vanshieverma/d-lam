@@ -2,23 +2,23 @@
 
 import { motion } from 'framer-motion';
 
-export default function AmbientBackground() {
+export default function AmbientBackground({ className = "absolute inset-0" }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-bg transition-colors duration-700"
+      className={`pointer-events-none z-0 overflow-hidden transition-colors duration-700 ${className}`}
     >
       {/* Fine blueprint grid */}
       <div className="absolute inset-0 ambient-grid opacity-[0.38] dark:opacity-[0.22]" />
 
       {/* Slowly drifting construction-light orbs */}
       <motion.div
-        className="absolute -left-[12vw] top-[12vh] h-[34vw] w-[34vw] rounded-full bg-gold/10 blur-3xl dark:bg-gold/8"
+        className="absolute -left-[12%] top-[12%] h-[34vw] w-[34vw] rounded-full bg-gold/10 blur-3xl dark:bg-gold/8"
         animate={{ x: [0, 70, -25, 0], y: [0, 35, -20, 0], scale: [1, 1.08, 0.96, 1] }}
         transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
       />
       <motion.div
-        className="absolute -right-[10vw] top-[42vh] h-[38vw] w-[38vw] rounded-full bg-green/10 blur-3xl dark:bg-[#6FAF86]/10"
+        className="absolute -right-[10%] top-[42%] h-[38vw] w-[38vw] rounded-full bg-green/10 blur-3xl dark:bg-[#6FAF86]/10"
         animate={{ x: [0, -55, 25, 0], y: [0, -40, 30, 0], scale: [1, 0.94, 1.06, 1] }}
         transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
       />

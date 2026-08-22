@@ -12,6 +12,7 @@ import ImageReveal from '@/components/ImageReveal';
 import TextReveal from '@/components/TextReveal';
 import SpotlightCard from '@/components/SpotlightCard';
 import AnimatedStat from '@/components/AnimatedStat';
+import AmbientBackground from '@/components/AmbientBackground';
 
 // Lucide Icon mapper for services
 const getServiceIcon = (slug: string) => {
@@ -67,7 +68,8 @@ export default function Home() {
   return (
     <>
       {/* HERO — animates in on load (mode="load"), staggered line by line */}
-      <section className="bg-surface/92 dark:bg-[#1A1F1B]/94 border-y border-line dark:border-[#38423A] overflow-hidden relative min-h-[85vh] flex items-center">
+      <section className="bg-surface dark:bg-[#1A1F1B] border-y border-line dark:border-[#38423A] overflow-hidden relative min-h-[85vh] flex items-center">
+        <AmbientBackground />
         {/* Soft Background Aura */}
         <div className="absolute top-1/4 right-1/4 w-[40vw] h-[40vw] rounded-full bg-gradient-to-br from-gold/5 to-green/5 blur-3xl pointer-events-none" />
 
@@ -200,8 +202,9 @@ export default function Home() {
       </section>
 
       {/* FEATURED PROJECTS — image zooms on hover, card lifts */}
-      <section className="bg-surface/92 dark:bg-[#1A1F1B]/94 border-y border-line dark:border-[#38423A] relative">
-        <div className="max-w-6xl mx-auto px-8 py-28">
+      <section className="bg-surface dark:bg-[#1A1F1B] border-y border-line dark:border-[#38423A] relative overflow-hidden">
+        <AmbientBackground />
+        <div className="max-w-6xl mx-auto px-8 py-28 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
               <Reveal direction="down" distance={12}>
