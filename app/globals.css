@@ -40,54 +40,65 @@ html {
 }
 
 .dark .ambient-grid {
-  color: #9fc7aa;
+  color: #3d684e;
 }
 
 .dark .ambient-vignette {
   background:
-    radial-gradient(circle at 50% 20%, transparent 0, transparent 38%, rgba(0, 0, 0, 0.22) 100%);
+    radial-gradient(circle at 50% 20%, transparent 0, transparent 38%, rgba(5, 8, 6, 0.65) 100%);
 }
 
-/* Dark theme contrast pass: keep brand accents, but make body copy and surfaces easier to read. */
+/* Luxury Dark theme contrast pass: High contrast, gold highlights, rich obsidian surfaces */
 .dark .text-green {
-  color: #d7e8dc !important;
+  color: #f0c85a !important; /* Shimmering gold headers in dark mode */
 }
 
 .dark .text-muted {
-  color: #b9c1ba !important;
+  color: #a3b5a6 !important; /* High contrast silver-sage for secondary text */
 }
 
 .dark .bg-surface {
-  background-color: #1a1f1b !important;
+  background-color: #131b15 !important; /* Distinct elevated dark emerald card */
 }
 
 .dark .bg-bg {
-  background-color: #101310 !important;
+  background-color: #0a0e0b !important; /* Rich deep obsidian canvas */
 }
 
 .dark .border-line {
-  border-color: #38423a !important;
+  border-color: #27382a !important; /* Defined green-tinted card border */
 }
 
 .dark .text-ink {
-  color: #edf2ed !important;
+  color: #f0f4f1 !important; /* Crisp high-contrast readable white-ivory */
 }
 
-/* Improve the common dark cards/fields that use explicit legacy colors. */
-.dark [class*="dark\\:bg-\\[\\#1A1F1B\\]"] {
-  background-color: #1a1f1b !important;
+/* Improve dark mode cards & container surfaces */
+.dark [class*="dark\\:bg-\\[\\#1A1F1B\\]"],
+.dark [class*="dark\\:bg-\\[\\#1C1A16\\]"],
+.dark [class*="dark\\:bg-\\[\\#101310\\]"],
+.dark [class*="dark\\:bg-\\[\\#12110E\\]"] {
+  background-color: #131b15 !important;
 }
 
-.dark [class*="dark\\:bg-\\[\\#101310\\]"] {
-  background-color: #101310 !important;
+.dark [class*="dark\\:border-\\[\\#38423A\\]"],
+.dark [class*="dark\\:border-\\[\\#2D2A24\\]"] {
+  border-color: #27382a !important;
 }
 
-.dark [class*="dark\\:border-\\[\\#38423A\\]"] {
-  border-color: #38423a !important;
+.dark [class*="dark\\:text-\\[\\#B9C1BA\\]"],
+.dark [class*="dark\\:text-\\[\\#9A907E\\]"],
+.dark [class*="dark\\:text-\\[\\#E8E2D5\\]"] {
+  color: #a3b5a6 !important;
 }
 
-.dark [class*="dark\\:text-\\[\\#B9C1BA\\]"] {
-  color: #b9c1ba !important;
+/* Glow effects and high contrast focus states in dark mode */
+.dark .shadow-sm {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark .shadow-md, .dark .shadow-lg, .dark .shadow-xl {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 20px rgba(229, 193, 88, 0.06) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

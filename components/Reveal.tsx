@@ -5,30 +5,25 @@ import { ReactNode } from 'react';
 
 type RevealProps = {
   children: ReactNode;
-  delay?: number;      // stagger cards/lines by passing index * 0.08 etc.
-  direction?: 'up' | 'down' | 'left' | 'right' | 'none'; // direction to slide in from
-  distance?: number;    // how far it slides in px
-  mode?: 'scroll' | 'load'; // 'scroll' = animates when scrolled into view (default).
-                             // 'load' = animates immediately on mount.
+  delay?: number;
+  direction?: 'up' | 'down' | 'left' | 'right' | 'none';
+  distance?: number;
+  mode?: 'scroll' | 'load';
   className?: string;
-  scale?: boolean;      // if true, subtle scale-in from 0.95
-  duration?: number;    // custom animation duration
+  scale?: boolean;
+  duration?: number;
 };
 
-// Single source of truth for the site's "reveal" animation so every
-// section/card/text block moves the same way instead of one-off animations.
 export default function Reveal({
   children,
   delay = 0,
   direction = 'up',
-  distance = 32,
+  distance = 24,
   mode = 'scroll',
   className,
   scale = false,
-  duration = 0.8,
+  duration = 0.7,
 }: RevealProps) {
-  
-  // Calculate initial coordinates based on direction
   const getInitialOffsets = () => {
     switch (direction) {
       case 'up':
@@ -50,7 +45,7 @@ export default function Reveal({
   const hidden = {
     opacity: 0,
     ...offsets,
-    scale: scale ? 0.95 : 1,
+    scale: scale ? 0.96 : 1,
   };
 
   const shown = {
@@ -60,11 +55,10 @@ export default function Reveal({
     scale: 1,
   };
 
-  // Premium cubic-bezier transition for smooth springy inertia
   const transition = {
     duration,
     delay,
-    ease: [0.16, 1, 0.3, 1] as const, // Custom cubic-bezier for a more professional finish
+    ease: [0.16, 1, 0.3, 1] as const,
   };
 
   if (mode === 'load') {
@@ -80,7 +74,7 @@ export default function Reveal({
       className={className}
       initial={hidden}
       whileInView={shown}
-      viewport={{ once: true, margin: '-60px' }} // triggers slightly before fully in view, once only
+      viewport={{ once: true, amount: 0.05 }}
       transition={transition}
     >
       {children}

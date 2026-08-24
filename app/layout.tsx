@@ -29,12 +29,17 @@ const sourceSans = Source_Sans_3({
 export const metadata: Metadata = {
   title: `${company.name} | Infrastructure & Construction`,
   description: company.tagline,
+  icons: {
+    icon: '/images/logo.svg',
+    shortcut: '/images/logo.svg',
+    apple: '/images/logo.svg',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${fraunces.variable} ${sourceSans.variable} font-body bg-bg text-ink relative min-h-screen transition-colors duration-700 dark:bg-[#101310] dark:text-[#E8EDE6]`}>
+      <body className={`${fraunces.variable} ${sourceSans.variable} font-body bg-bg text-ink relative min-h-screen w-full max-w-full overflow-x-hidden transition-colors duration-700 dark:bg-[#0A0E0B] dark:text-[#F0F4F1]`}>
         {/* Animated ambient layer stays behind every page */}
         {/* <AmbientBackground className="fixed inset-0" /> */}
 

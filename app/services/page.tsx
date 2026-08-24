@@ -4,9 +4,9 @@ import { motion } from 'framer-motion';
 import { services } from '@/data/services';
 import Reveal from '@/components/Reveal';
 import SpotlightCard from '@/components/SpotlightCard';
+import ServicesStackedCards from '@/components/ServicesStackedCards';
 import { Home, Building, Building2, Store, CheckCircle } from 'lucide-react';
 
-// Icon mapper
 const getServiceIcon = (slug: string) => {
   switch (slug) {
     case 'custom-home-building':
@@ -22,7 +22,6 @@ const getServiceIcon = (slug: string) => {
   }
 };
 
-// Granular execution lists for professional copy detail
 const serviceDetails: Record<string, string[]> = {
   'custom-home-building': [
     'Bespoke Villa Construction',
@@ -52,29 +51,36 @@ const serviceDetails: Record<string, string[]> = {
 
 export default function Services() {
   return (
-    <main className="max-w-6xl mx-auto px-8 py-20 min-h-[75vh]">
+    <main className="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-20 min-h-[75vh]">
       {/* Title */}
-      <div className="mb-14">
+      <div className="mb-12 sm:mb-16">
         <Reveal direction="down" distance={12}>
-          <div className="text-gold text-xs font-semibold uppercase tracking-widest mb-3">What We Do</div>
+          <div className="text-gold text-xs font-bold uppercase tracking-widest mb-3">What We Do</div>
         </Reveal>
         <Reveal delay={0.05} direction="up" distance={16}>
-          <h1 className="font-display text-4xl font-semibold text-green">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-green dark:text-gold">
             Engineering Capabilities
           </h1>
         </Reveal>
       </div>
 
+      {/* Interactive 3D Stacked Cards Spotlight */}
+      <Reveal delay={0.1} scale={true} className="mb-24">
+        <div className="bg-surface/60 dark:bg-[#1A1F1B]/60 p-8 sm:p-12 rounded-2xl border border-line/70 dark:border-[#38423A]">
+          <ServicesStackedCards />
+        </div>
+      </Reveal>
+
       {/* Services Grid */}
       <div className="grid sm:grid-cols-2 gap-8">
         {services.map((service, i) => (
           <Reveal key={service.slug} delay={i * 0.08} scale={true}>
-            <SpotlightCard className="h-full group border border-line/60 dark:border-[#38423A] bg-surface dark:bg-[#1A1F1B] p-8">
+            <SpotlightCard className="h-full group border border-line/70 dark:border-[#38423A] bg-surface dark:bg-[#1A1F1B] p-8">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                <div className="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-all duration-300">
+                <div className="w-14 h-14 rounded-2xl bg-gold/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-all duration-300 border border-gold/20">
                   {getServiceIcon(service.slug)}
                 </div>
-                <div className="text-[10px] font-bold text-gold uppercase tracking-widest bg-gold/5 px-3 py-1 rounded-full border border-gold/15">
+                <div className="text-[10px] font-bold text-gold uppercase tracking-widest bg-gold/10 px-3.5 py-1 rounded-full border border-gold/20">
                   Sector Focus
                 </div>
               </div>

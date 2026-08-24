@@ -97,7 +97,7 @@ export default function InteractiveQuoteModal() {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -110,16 +110,16 @@ export default function InteractiveQuoteModal() {
 
           {/* Modal Card */}
           <motion.div
-            className="relative w-full max-w-lg overflow-hidden rounded-xl border border-line dark:border-[#2D2A24] bg-bg dark:bg-[#12110E] shadow-2xl z-10"
+            className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-xl border border-line dark:border-[#2D2A24] bg-bg dark:bg-[#12110E] shadow-2xl z-10"
             initial={{ scale: 0.95, y: 15, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.95, y: 15, opacity: 0 }}
             transition={{ type: 'spring', duration: 0.5, bounce: 0.15 }}
           >
             {/* Header */}
-            <div className="bg-green dark:bg-gold text-white px-6 py-5 flex items-center justify-between border-b border-line dark:border-[#2D2A24]">
+            <div className="bg-green dark:bg-gold text-white px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between border-b border-line dark:border-[#2D2A24] sticky top-0 z-20">
               <div>
-                <h3 className="font-display text-xl font-semibold">Send Enquiry</h3>
+                <h3 className="font-display text-lg sm:text-xl font-semibold">Send Enquiry</h3>
                 <p className="text-white/70 text-xs mt-0.5">Let's discuss your project scope, design, and ideas</p>
               </div>
               <button
@@ -132,7 +132,7 @@ export default function InteractiveQuoteModal() {
             </div>
 
             {/* Content Body */}
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
               <AnimatePresence mode="wait">
                 {!isSuccess ? (
                   <motion.form

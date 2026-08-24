@@ -4,7 +4,7 @@ export type GalleryItem = {
   src: string;
   title: string;
   description: string;
-  category?: 'Residential' | 'Office' | 'Retail'; // only relevant for portfolio items
+  category?: 'Residential' | 'Office' | 'Retail';
 };
 
 export const portfolioGallery: GalleryItem[] = [
@@ -66,47 +66,85 @@ export const portfolioGallery: GalleryItem[] = [
   }
 ];
 
+// 8 On-Site Construction Video Recordings
 export const ongoingMedia: GalleryItem[] = [
   {
-    id: 'ong-img-1',
-    type: 'image',
-    src: '/images/projects/IMG_1540.JPG.jpeg',
-    title: 'Commercial Plaza Structural Work',
-    description: 'Active site progress showing column erection for a new multi-story retail complex.'
+    id: 'ong-vid-1',
+    type: 'video',
+    src: '/images/projects/MicrosoftTeams-video.mp4',
+    title: 'On-Site Earthwork & Excavation',
+    description: 'Heavy machinery preparing deep foundation trenches for column footings.'
   },
   {
-    id: 'ong-img-2',
-    type: 'image',
-    src: '/images/projects/IMG_1544.JPG.jpeg',
-    title: 'Shuttering and Framing',
-    description: 'Robust civil work underway for dedicated modular office units.'
+    id: 'ong-vid-2',
+    type: 'video',
+    src: '/images/projects/MicrosoftTeams-video (1).mp4',
+    title: 'Column Steel Reinforcement',
+    description: 'TMT steel rebar cage tying and vertical alignment check by structural engineers.'
   },
   {
     id: 'ong-vid-3',
     type: 'video',
-    src: '/images/projects/IMG_1537.MOV',
-    title: 'Retail Zone Construction',
-    description: 'Lower floor progress designated for high-traffic retail spaces.'
+    src: '/images/projects/MicrosoftTeams-video (2).mp4',
+    title: 'Slab Concrete Casting',
+    description: 'Ready-mix concrete pouring using high-capacity boom pump on site.'
   },
   {
     id: 'ong-vid-4',
     type: 'video',
-    src: '/images/projects/IMG_1538.MOV',
-    title: 'Reinforcement Inspection',
-    description: 'Ensuring structural integrity and safety standards are met on-site.'
+    src: '/images/projects/MicrosoftTeams-video (3).mp4',
+    title: 'Site Operations & Inspection Walkthrough',
+    description: 'Supervisory inspection of beam shuttering and safety scaffolding.'
   },
   {
     id: 'ong-vid-5',
     type: 'video',
-    src: '/images/projects/IMG_1539.MOV',
-    title: 'Second Floor Framing',
-    description: 'Erecting the framework for the second level office spaces.'
+    src: '/images/projects/IMG_1537.mp4',
+    title: 'Retail Zone Structure',
+    description: 'Lower floor progress designated for high-traffic retail commercial spaces.'
+  },
+  {
+    id: 'ong-vid-6',
+    type: 'video',
+    src: '/images/projects/IMG_1538.mp4',
+    title: 'Structural Safety Verification',
+    description: 'Verifying rebar spacing and concrete cover before final pour.'
   },
   {
     id: 'ong-vid-7',
     type: 'video',
-    src: '/images/projects/IMG_1542.MOV',
-    title: 'Scaffolding Setup',
-    description: 'Safe and secure scaffolding erected for high-level exterior masonry.'
+    src: '/images/projects/IMG_1539.mp4',
+    title: 'Multi-Story Column Alignment',
+    description: 'Vertical laser alignment and shuttering check for upper level columns.'
+  },
+  {
+    id: 'ong-vid-8',
+    type: 'video',
+    src: '/images/projects/IMG_1542.mp4',
+    title: 'High-Level Scaffolding & Masonry',
+    description: 'Exterior structural brickwork and safety netting assembly.'
   }
 ];
+
+export type Project = {
+  slug: string;
+  name: string;
+  category: string;
+  location: string;
+  year: string;
+  status: string;
+  description: string;
+  photos: string[];
+  videos?: string[];
+};
+
+export const projects: Project[] = portfolioGallery.map((item) => ({
+  slug: item.id,
+  name: item.title,
+  category: item.category || 'Residential',
+  location: 'Gurugram & NCR',
+  year: '2024',
+  status: 'Completed',
+  description: item.description,
+  photos: [item.src],
+}));

@@ -2,19 +2,16 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Check, Plus, Minus } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
 import { company } from '@/data/company';
 import Reveal from '@/components/Reveal';
+import SpotlightCard from '@/components/SpotlightCard';
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
   
-  // Interactive Map State
-  const [mapScale, setMapScale] = useState(1);
-
-  // Form State
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -31,7 +28,6 @@ export default function Contact() {
     setIsSubmitting(true);
     setError(null);
 
-    // Send to Web3Forms if access key is set
     if (company.web3FormsAccessKey) {
       try {
         const response = await fetch('https://api.web3forms.com/submit', {
@@ -66,16 +62,6 @@ export default function Contact() {
         setIsSubmitting(false);
       }
     } else {
-      // Mock / fallback warning in console for local developers
-      console.warn(
-        '%c[D Lam Infra] Web3Forms Access Key is not configured in `data/company.ts`.\n' +
-        'Submission was mocked. To receive actual emails:\n' +
-        '1. Get a free key at https://web3forms.com\n' +
-        '2. Set the key in the `web3FormsAccessKey` property of `company` in `data/company.ts`.',
-        'color: #d4af37; font-weight: bold; font-size: 13px;'
-      );
-
-      // Simulation delay
       await new Promise((resolve) => setTimeout(resolve, 1200));
       setIsSubmitting(false);
       setIsSuccess(true);
@@ -84,23 +70,23 @@ export default function Contact() {
   };
 
   return (
-    <main className="max-w-6xl mx-auto px-8 py-20 min-h-[80vh]">
+    <main className="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-20 min-h-[80vh]">
       {/* Title */}
-      <div className="mb-14">
+      <div className="mb-12 sm:mb-16">
         <Reveal direction="down" distance={12}>
-          <div className="text-gold text-xs font-semibold uppercase tracking-widest mb-3">Get in Touch</div>
+          <div className="text-gold text-xs font-bold uppercase tracking-widest mb-3">Get in Touch</div>
         </Reveal>
         <Reveal delay={0.05} direction="up" distance={16}>
-          <h1 className="font-display text-4xl font-semibold text-green">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-green dark:text-gold">
             Contact D Lam Infra
           </h1>
         </Reveal>
       </div>
 
-      <div className="grid md:grid-cols-[1.1fr_0.9fr] gap-16 items-start">
+      <div className="grid md:grid-cols-[1.1fr_0.9fr] gap-10 md:gap-16 items-start">
         {/* Left: Contact Form */}
         <Reveal delay={0.1} direction="right" distance={20}>
-          <div className="bg-surface dark:bg-[#1A1F1B] border border-line dark:border-[#38423A] rounded-xl p-8 shadow-sm">
+          <SpotlightCard className="p-6 sm:p-10 border border-line/70 dark:border-[#38423A] bg-surface dark:bg-[#1A1F1B] rounded-2xl shadow-xl">
             <h2 className="font-display text-2xl font-semibold text-green dark:text-gold mb-6">Send an enquiry</h2>
             
             <AnimatePresence mode="wait">
@@ -118,7 +104,7 @@ export default function Contact() {
                     </div>
                   )}
                   
-                  <div className="relative">
+                  <div>
                     <input
                       type="text"
                       name="name"
@@ -126,7 +112,7 @@ export default function Contact() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Your name"
-                      className="w-full border border-line dark:border-[#38423A] rounded px-4 py-3.5 bg-bg/30 dark:bg-[#101310]/30 focus:bg-surface dark:focus:bg-[#1A1F1B] focus:outline-none focus:border-green dark:focus:border-gold text-sm text-ink dark:text-[#EDF2ED] transition-all"
+                      className="w-full border border-line/80 dark:border-[#38423A] rounded-lg px-4 py-3.5 bg-bg/40 dark:bg-[#101310]/40 focus:bg-surface dark:focus:bg-[#1A1F1B] focus:outline-none focus:ring-2 focus:ring-gold/60 text-sm text-ink dark:text-[#EDF2ED] transition-all"
                     />
                   </div>
                   
@@ -138,7 +124,7 @@ export default function Contact() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="Email address"
-                      className="w-full border border-line dark:border-[#38423A] rounded px-4 py-3.5 bg-bg/30 dark:bg-[#101310]/30 focus:bg-surface dark:focus:bg-[#1A1F1B] focus:outline-none focus:border-green dark:focus:border-gold text-sm text-ink dark:text-[#EDF2ED] transition-all"
+                      className="w-full border border-line/80 dark:border-[#38423A] rounded-lg px-4 py-3.5 bg-bg/40 dark:bg-[#101310]/40 focus:bg-surface dark:focus:bg-[#1A1F1B] focus:outline-none focus:ring-2 focus:ring-gold/60 text-sm text-ink dark:text-[#EDF2ED] transition-all"
                     />
                     <input
                       type="tel"
@@ -146,7 +132,7 @@ export default function Contact() {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="Phone number"
-                      className="w-full border border-line dark:border-[#38423A] rounded px-4 py-3.5 bg-bg/30 dark:bg-[#101310]/30 focus:bg-surface dark:focus:bg-[#1A1F1B] focus:outline-none focus:border-green dark:focus:border-gold text-sm text-ink dark:text-[#EDF2ED] transition-all"
+                      className="w-full border border-line/80 dark:border-[#38423A] rounded-lg px-4 py-3.5 bg-bg/40 dark:bg-[#101310]/40 focus:bg-surface dark:focus:bg-[#1A1F1B] focus:outline-none focus:ring-2 focus:ring-gold/60 text-sm text-ink dark:text-[#EDF2ED] transition-all"
                     />
                   </div>
 
@@ -157,13 +143,15 @@ export default function Contact() {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell us about your project scope, location, and timeline details..."
-                    className="w-full border border-line dark:border-[#38423A] rounded px-4 py-3.5 bg-bg/30 dark:bg-[#101310]/30 focus:bg-surface dark:focus:bg-[#1A1F1B] focus:outline-none focus:border-green dark:focus:border-gold text-sm text-ink dark:text-[#EDF2ED] transition-all"
+                    className="w-full border border-line/80 dark:border-[#38423A] rounded-lg px-4 py-3.5 bg-bg/40 dark:bg-[#101310]/40 focus:bg-surface dark:focus:bg-[#1A1F1B] focus:outline-none focus:ring-2 focus:ring-gold/60 text-sm text-ink dark:text-[#EDF2ED] transition-all"
                   />
 
-                  <button
+                  <motion.button
                     type="submit"
                     disabled={isSubmitting}
-                    className="bg-green dark:bg-gold text-white px-8 py-4 rounded font-semibold text-sm hover:bg-green-dark dark:hover:bg-gold/90 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 shadow disabled:opacity-75"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="w-full sm:w-auto bg-green dark:bg-gold text-white dark:text-ink px-9 py-4 rounded-lg font-semibold text-sm hover:bg-green-dark dark:hover:bg-gold/90 transition-all flex items-center justify-center gap-2 shadow-xl disabled:opacity-75"
                   >
                     {isSubmitting ? (
                       <>
@@ -172,11 +160,11 @@ export default function Contact() {
                       </>
                     ) : (
                       <>
-                        <Send size={15} />
+                        <Send size={16} />
                         Send Enquiry
                       </>
                     )}
-                  </button>
+                  </motion.button>
                 </motion.form>
               ) : (
                 <motion.div
@@ -186,50 +174,35 @@ export default function Contact() {
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ type: 'spring', stiffness: 200, damping: 20 }}
                 >
-                  <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green/10 text-green">
-                    <motion.svg
-                      className="h-8 w-8 text-green"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={3}
-                    >
-                      <motion.path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M5 13l4 4L19 7"
-                        initial={{ pathLength: 0 }}
-                        animate={{ pathLength: 1 }}
-                        transition={{ duration: 0.6, ease: 'easeOut', delay: 0.1 }}
-                      />
-                    </motion.svg>
+                  <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gold/15 text-gold border border-gold/30">
+                    <CheckCircle2 className="h-9 w-9 text-gold" />
                   </div>
                   
-                  <h3 className="font-display text-2xl font-bold text-green mb-3">Message Sent!</h3>
-                  <p className="text-muted text-sm max-w-md mx-auto mb-8 px-4 leading-relaxed">
+                  <h3 className="font-display text-2xl font-bold text-green dark:text-gold mb-3">Message Sent!</h3>
+                  <p className="text-muted dark:text-[#9A907E] text-sm max-w-md mx-auto mb-8 leading-relaxed">
                     Thank you. We have received your inquiry. An infrastructure manager will compile standard project estimates and follow up shortly.
                   </p>
                   
                   <button
                     onClick={() => setIsSuccess(false)}
-                    className="border border-green text-green px-6 py-2.5 rounded font-semibold text-xs hover:bg-green hover:text-white transition-all"
+                    className="border border-green dark:border-gold text-green dark:text-gold px-7 py-3 rounded-lg font-semibold text-xs hover:bg-green hover:text-white dark:hover:bg-gold dark:hover:text-ink transition-all"
                   >
                     Send Another Inquiry
                   </button>
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
+          </SpotlightCard>
         </Reveal>
 
         {/* Right: Contact Details & Vector Map */}
         <Reveal delay={0.18} direction="left" distance={20} className="space-y-10">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-green mb-6">Office Details</h2>
+            <h2 className="font-display text-2xl font-semibold text-green dark:text-gold mb-6">Office Details</h2>
             
             <ul className="space-y-6">
               <li className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center text-gold flex-shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-gold/10 flex items-center justify-center text-gold flex-shrink-0 border border-gold/20">
                   <Phone size={18} />
                 </div>
                 <div>
@@ -241,7 +214,7 @@ export default function Contact() {
               </li>
 
               <li className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center text-gold flex-shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-gold/10 flex items-center justify-center text-gold flex-shrink-0 border border-gold/20">
                   <Mail size={18} />
                 </div>
                 <div>
@@ -253,7 +226,7 @@ export default function Contact() {
               </li>
 
               <li className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center text-gold flex-shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-gold/10 flex items-center justify-center text-gold flex-shrink-0 border border-gold/20">
                   <MapPin size={18} />
                 </div>
                 <div>
@@ -267,7 +240,7 @@ export default function Contact() {
           </div>
 
           {/* Google Maps Embed */}
-          <div className="relative aspect-video rounded-xl overflow-hidden shadow-sm border border-line dark:border-[#38423A] bg-surface">
+          <div className="relative aspect-video rounded-2xl overflow-hidden shadow-lg border border-line/70 dark:border-[#38423A] bg-surface">
             <iframe
               src={`https://www.google.com/maps?q=${encodeURIComponent(company.address)}&output=embed`}
               width="100%"

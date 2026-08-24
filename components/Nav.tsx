@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { company } from '@/data/company';
 import { openEnquiryModal } from '@/components/InteractiveQuoteModal';
+import Logo from '@/components/Logo';
 
 const links = [
   { href: '/about', label: 'About' },
@@ -57,14 +58,9 @@ export default function Nav() {
           : 'bg-transparent py-6'
       }`}
     >
-      <nav className="max-w-6xl mx-auto flex items-center justify-between px-8">
+      <nav className="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-8">
         <Link href="/" className="relative group flex items-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img 
-            src="/images/logo.svg" 
-            alt={`${company.name} Logo`} 
-            className="h-10 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-          />
+          <Logo className="h-9 sm:h-11 md:h-14 w-auto transition-transform duration-300 group-hover:scale-105" />
         </Link>
 
         {/* Desktop Nav Links */}
