@@ -1,54 +1,112 @@
-// Add a new project by adding one object to this array.
-// `slug` becomes the URL: /projects/<slug>
-export type Project = {
-  slug: string;
-  name: string;
-  category: string;
-  location: string;
-  year: string;
-  status: 'Completed' | 'Ongoing';
-  summary: string;      // shown on project cards
-  description: string;  // shown on the project detail page
-  photos: string[];     // paths under /public/images/
+export type GalleryItem = {
+  id: string;
+  type: 'image' | 'video';
+  src: string;
+  title: string;
+  description: string;
+  category?: 'Residential' | 'Office' | 'Retail'; // only relevant for portfolio items
 };
 
-// High-quality projects matching our generated image assets
-export const projects: Project[] = [
+export const portfolioGallery: GalleryItem[] = [
   {
-    slug: 'mohali-custom-villas',
-    name: 'Mohali Custom Villas',
-    category: 'Residential Construction',
-    location: 'Mohali, Punjab',
-    year: '2026',
-    status: 'Ongoing',
-    summary: 'Turnkey luxury villas custom-built for residential clients.',
-    description:
-      'Turnkey civil execution of premium double-story villas in Mohali. Designed and constructed from excavation to finish, including seismic-resistant RCC framing, premium tile work, modular layouts, and energy-efficient building automation.',
-    photos: ['/images/project_villa.jpg'],
+    id: 'res-1',
+    type: 'image',
+    src: '/images/projects/j2.jpg.jpeg',
+    title: 'Modern Villa Exterior',
+    description: 'A turnkey luxury villa featuring premium finishes and a classic architectural facade.',
+    category: 'Residential'
   },
   {
-    slug: 'ludhiana-premium-floors',
-    name: 'Ludhiana Luxury Floors',
-    category: 'Turnkey Homes for Sale',
-    location: 'Ludhiana, Punjab',
-    year: '2026',
-    status: 'Completed',
-    summary: 'Bespoke modern builder floors constructed and offered for turnkey sale.',
-    description:
-      'Speculative residential project featuring premium builder floors ready for possession. Built using top-grade construction materials, high-end marble flooring, false ceiling details, premium wood frames, and independent car parking.',
-    photos: ['/images/hero_residential.jpg'],
+    id: 'res-2',
+    type: 'image',
+    src: '/images/projects/k1.png',
+    title: 'Contemporary Dual-Story',
+    description: 'Custom-built home showcasing large glass facades and integrated smart home automation.',
+    category: 'Residential'
   },
   {
-    slug: 'amritsar-corporate-plaza',
-    name: 'Amritsar Corporate Plaza',
-    category: 'Commercial & Retail',
-    location: 'Amritsar, Punjab',
-    year: '2026',
-    status: 'Completed',
-    summary: 'Premium commercial complex with corporate offices and retail shops.',
-    description:
-      'Civil construction of an energy-efficient commercial plaza. Features high-performance glass curtain walls, dedicated retail shop zones on lower floors, modular office units above, robust plumbing, and a landscaped pedestrian pathway.',
-    photos: ['/images/project_commercial.jpg'],
+    id: 'res-3',
+    type: 'image',
+    src: '/images/projects/WhatsApp Image 2026-08-21 at 11.10.45 PM.jpeg',
+    title: 'Urban Builder Floor',
+    description: 'Elegant white mansion styling applied to a spacious urban builder floor layout.',
+    category: 'Residential'
   },
+  {
+    id: 'res-4',
+    type: 'image',
+    src: '/images/projects/WhatsApp Image 2026-08-21 at 11.11.52 PM.jpeg',
+    title: 'Premium Flat Roof Design',
+    description: 'Seismic-resistant RCC framing combined with a sleek flat roof aesthetic.',
+    category: 'Residential'
+  },
+  {
+    id: 'res-6',
+    type: 'image',
+    src: '/images/projects/j2.png',
+    title: 'Villa Compound',
+    description: 'Secure gated design ensuring privacy with high-end exterior aesthetic choices.',
+    category: 'Residential'
+  },
+  {
+    id: 'res-7',
+    type: 'image',
+    src: '/images/projects/k11.png',
+    title: 'Architectural Rendering',
+    description: 'High-fidelity pre-construction rendering used for precise client approval.',
+    category: 'Residential'
+  },
+  {
+    id: 'res-8',
+    type: 'image',
+    src: '/images/projects/op 2.png',
+    title: 'Classic White Finish',
+    description: 'A signature D Lam Infra look featuring a striking all-white exterior finish.',
+    category: 'Residential'
+  }
 ];
 
+export const ongoingMedia: GalleryItem[] = [
+  {
+    id: 'ong-img-1',
+    type: 'image',
+    src: '/images/projects/IMG_1540.JPG.jpeg',
+    title: 'Commercial Plaza Structural Work',
+    description: 'Active site progress showing column erection for a new multi-story retail complex.'
+  },
+  {
+    id: 'ong-img-2',
+    type: 'image',
+    src: '/images/projects/IMG_1544.JPG.jpeg',
+    title: 'Shuttering and Framing',
+    description: 'Robust civil work underway for dedicated modular office units.'
+  },
+  {
+    id: 'ong-vid-3',
+    type: 'video',
+    src: '/images/projects/IMG_1537.MOV',
+    title: 'Retail Zone Construction',
+    description: 'Lower floor progress designated for high-traffic retail spaces.'
+  },
+  {
+    id: 'ong-vid-4',
+    type: 'video',
+    src: '/images/projects/IMG_1538.MOV',
+    title: 'Reinforcement Inspection',
+    description: 'Ensuring structural integrity and safety standards are met on-site.'
+  },
+  {
+    id: 'ong-vid-5',
+    type: 'video',
+    src: '/images/projects/IMG_1539.MOV',
+    title: 'Second Floor Framing',
+    description: 'Erecting the framework for the second level office spaces.'
+  },
+  {
+    id: 'ong-vid-7',
+    type: 'video',
+    src: '/images/projects/IMG_1542.MOV',
+    title: 'Scaffolding Setup',
+    description: 'Safe and secure scaffolding erected for high-level exterior masonry.'
+  }
+];

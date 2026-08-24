@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className={`${fraunces.variable} ${sourceSans.variable} font-body bg-bg text-ink relative min-h-screen transition-colors duration-700 dark:bg-[#101310] dark:text-[#E8EDE6]`}>
         {/* Animated ambient layer stays behind every page */}
-        <AmbientBackground className="fixed inset-0" />
+        {/* <AmbientBackground className="fixed inset-0" /> */}
 
         {/* Custom Custom Cursor Trail */}
         <CustomCursor />

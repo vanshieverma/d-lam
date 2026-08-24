@@ -6,7 +6,7 @@ import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { Home as HomeIcon, Building, Building2, Store, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { company, stats } from '@/data/company';
 import { services } from '@/data/services';
-import { projects } from '@/data/projects';
+import { portfolioGallery } from '@/data/projects';
 import Reveal from '@/components/Reveal';
 import ImageReveal from '@/components/ImageReveal';
 import TextReveal from '@/components/TextReveal';
@@ -17,7 +17,7 @@ import ServicesStackedCards from '@/components/ServicesStackedCards';
 
 
 export default function Home() {
-  const featuredProjects = projects.slice(0, 3);
+  const featuredProjects = portfolioGallery.slice(0, 3);
 
   const tiltBoundsRef = useRef<{ left: number; top: number; width: number; height: number } | null>(null);
 
@@ -55,7 +55,7 @@ export default function Home() {
     <>
       {/* HERO — animates in on load (mode="load"), staggered line by line */}
       <section className="bg-surface dark:bg-[#1A1F1B] border-y border-line dark:border-[#38423A] overflow-hidden relative min-h-[85vh] flex items-center">
-        <AmbientBackground />
+        {/* <AmbientBackground /> */}
         {/* Soft Background Aura */}
         <div className="absolute top-1/4 right-1/4 w-[40vw] h-[40vw] rounded-full bg-gradient-to-br from-gold/5 to-green/5 blur-3xl pointer-events-none" />
 
@@ -74,7 +74,7 @@ export default function Home() {
             
             <Reveal mode="load" delay={0.5} distance={16}>
               <p className="text-muted text-lg mb-9 max-w-md">
-                D Lam Infra constructs premium custom-designed houses, turnkey builder floors, corporate offices, and retail market shops across Punjab.
+                D Lam Infra constructs premium custom-designed houses, turnkey builder floors, corporate offices, and retail market shops.
               </p>
             </Reveal>
             
@@ -147,7 +147,7 @@ export default function Home() {
         {/* Abstract lines on stats section */}
         <div className="absolute inset-0 opacity-5 bg-[linear-gradient(to_right,#EDE6D6_1px,transparent_1px),linear-gradient(to_bottom,#EDE6D6_1px,transparent_1px)] bg-[size:4rem_4rem]" />
         
-        <div className="max-w-6xl mx-auto px-8 py-14 grid grid-cols-2 md:grid-cols-4 gap-8 relative z-10">
+        <div className="max-w-6xl mx-auto px-8 py-14 grid grid-cols-2 md:grid-cols-3 gap-8 relative z-10">
           {stats.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.1} direction="up" distance={20}>
               <div className="flex flex-col items-center text-center md:items-start md:text-left border-l border-white/10 pl-4 first:border-l-0">
@@ -179,7 +179,7 @@ export default function Home() {
 
       {/* FEATURED PROJECTS — image zooms on hover, card lifts */}
       <section className="bg-surface dark:bg-[#1A1F1B] border-y border-line dark:border-[#38423A] relative overflow-hidden">
-        <AmbientBackground />
+        {/* <AmbientBackground /> */}
         <div className="max-w-6xl mx-auto px-8 py-28 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
@@ -205,16 +205,15 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {featuredProjects.map((project, i) => (
-              <Reveal key={project.slug} delay={i * 0.12} scale={true}>
+            {featuredProjects.map((item, i) => (
+              <Reveal key={item.id} delay={i * 0.12} scale={true}>
                 <motion.div whileHover={{ y: -8 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}>
-                  <Link
-                    href={`/projects/${project.slug}`}
+                  <div
                     className="rounded-lg overflow-hidden border border-line dark:border-[#38423A] bg-bg dark:bg-[#101310] block hover:shadow-2xl transition-all group duration-300"
                   >
                     <ImageReveal
-                      src={project.photos[0]}
-                      alt={project.name}
+                      src={item.src}
+                      alt={item.title}
                       aspectClassName="aspect-[3/2] h-48"
                       direction="up"
                       delay={i * 0.05}
@@ -222,15 +221,14 @@ export default function Home() {
                     
                     <div className="p-7">
                       <div className="text-gold text-[10px] font-bold uppercase tracking-widest mb-2.5">
-                        {project.category}
+                        {item.category}
                       </div>
-                      <h3 className="font-display text-xl font-semibold text-green dark:text-gold mb-2 group-hover:text-gold transition-colors">{project.name}</h3>
+                      <h3 className="font-display text-xl font-semibold text-green dark:text-gold mb-2 group-hover:text-gold transition-colors">{item.title}</h3>
                       <div className="text-muted dark:text-[#9A907E] text-xs flex items-center justify-between border-t border-line/45 dark:border-[#38423A]/65 pt-4 mt-4">
-                        <span>{project.location}</span>
-                        <span className="font-semibold text-gold">{project.year}</span>
+                        <span className="line-clamp-2">{item.description}</span>
                       </div>
                     </div>
-                  </Link>
+                  </div>
                 </motion.div>
               </Reveal>
             ))}

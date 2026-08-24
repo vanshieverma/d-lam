@@ -266,67 +266,18 @@ export default function Contact() {
             </ul>
           </div>
 
-          {/* Interactive Vector Map Mockup */}
-          <div className="relative aspect-video rounded-xl border border-line dark:border-[#38423A] bg-surface/40 dark:bg-[#1A1F1B]/40 overflow-hidden shadow-inner group">
-            {/* Map Grid Background */}
-            <motion.div
-              className="absolute inset-0 origin-center p-4 flex items-center justify-center"
-              animate={{ scale: mapScale }}
-              transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-            >
-              {/* Fake abstract road network vector */}
-              <svg className="w-full h-full opacity-35" viewBox="0 0 100 100" fill="none" stroke="currentColor">
-                {/* Horizontal main artery */}
-                <path d="M 0 50 Q 50 35 100 50" strokeWidth="2.5" stroke="#6E6656" className="dark:stroke-[#B9C1BA]" />
-                {/* Vertical road */}
-                <path d="M 45 0 Q 55 50 45 100" strokeWidth="2.5" stroke="#6E6656" className="dark:stroke-[#B9C1BA]" />
-                {/* Grid lines */}
-                <circle cx="50" cy="50" r="30" stroke="#DCD3C2" className="dark:stroke-[#38423A]" strokeDasharray="3 3" />
-                <circle cx="50" cy="50" r="15" stroke="#DCD3C2" className="dark:stroke-[#38423A]" strokeDasharray="3 3" />
-                <path d="M 10 10 L 90 90" stroke="#DCD3C2" className="dark:stroke-[#38423A]" strokeWidth="0.5" />
-                <path d="M 90 10 L 10 90" stroke="#DCD3C2" className="dark:stroke-[#38423A]" strokeWidth="0.5" />
-              </svg>
-
-              {/* Pulsing Pin */}
-              <div className="absolute top-[46%] left-[48%] -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center">
-                {/* Pulsing rings */}
-                <span className="absolute inline-flex h-10 w-10 rounded-full bg-gold/30 opacity-75 animate-ping" />
-                <span className="absolute inline-flex h-5 w-5 rounded-full bg-green/20 opacity-75 animate-ping" />
-                
-                {/* Center marker Pin */}
-                <div className="relative h-6 w-6 rounded-full bg-green border-2 border-white shadow flex items-center justify-center text-white">
-                  <MapPin size={12} className="text-white" />
-                </div>
-                
-                {/* Location label */}
-                <div className="bg-green text-white font-display text-[9px] font-bold tracking-wider px-2 py-0.5 rounded shadow mt-1">
-                  MOHALI
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Map Zoom Controls */}
-            <div className="absolute bottom-4 right-4 flex flex-col gap-1.5 z-20">
-              <button
-                onClick={() => setMapScale(prev => Math.min(prev + 0.25, 2))}
-                className="w-8 h-8 rounded bg-surface dark:bg-[#1A1F1B] hover:bg-bg dark:hover:bg-[#101310] border border-line dark:border-[#38423A] flex items-center justify-center text-green dark:text-gold shadow transition-colors active:scale-95"
-                aria-label="Zoom In"
-              >
-                <Plus size={14} />
-              </button>
-              <button
-                onClick={() => setMapScale(prev => Math.max(prev - 0.25, 0.75))}
-                className="w-8 h-8 rounded bg-surface dark:bg-[#1A1F1B] hover:bg-bg dark:hover:bg-[#101310] border border-line dark:border-[#38423A] flex items-center justify-center text-green dark:text-gold shadow transition-colors active:scale-95"
-                aria-label="Zoom Out"
-              >
-                <Minus size={14} />
-              </button>
-            </div>
-
-            {/* Compass badge */}
-            <div className="absolute top-4 left-4 bg-surface/80 dark:bg-[#1A1F1B]/80 backdrop-blur px-2.5 py-1.5 rounded border border-line dark:border-[#38423A] text-[9px] font-semibold text-muted dark:text-[#B9C1BA]">
-              NORTH REGION ARTERY MOCK
-            </div>
+          {/* Google Maps Embed */}
+          <div className="relative aspect-video rounded-xl overflow-hidden shadow-sm border border-line dark:border-[#38423A] bg-surface">
+            <iframe
+              src={`https://www.google.com/maps?q=${encodeURIComponent(company.address)}&output=embed`}
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="absolute inset-0 w-full h-full dark:opacity-90 dark:contrast-125 dark:grayscale-[0.1]"
+            />
           </div>
         </Reveal>
       </div>

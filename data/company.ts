@@ -5,13 +5,12 @@ export const company = {
   tagline: 'Crafting Premium Homes. Inspiring Commercial Spaces. Built to Last.',
   foundedYear: 2026,
   phone: '+91 98765 43210',
-  email: 'info@dlaminfra.com',
+  email: 'dlaminfra01@gmail.com',
   whatsapp: '919876543210',
-  address: 'Plot No. C-184, Phase 8B, Industrial Area, Sector 74, Mohali, Punjab',
-  city: 'Mohali, Punjab',
+  address: 'Sx 1, Mahal Hospital Road, Ayali Khurad, South City, Ludhiana, Punjab, India, 142027',
+  city: 'Ludhiana, Punjab',
   social: {
-    linkedin: 'https://linkedin.com/company/d-lam-infra',
-    instagram: 'https://instagram.com/d_lam_infra',
+    instagram: 'https://www.instagram.com/dlaminfra?igsi=MTRkZWdsc2Z4aDVpbA==',
   },
   web3FormsAccessKey: '', // Get a free access key from https://web3forms.com to enable real email notifications
 };
@@ -20,8 +19,7 @@ export const company = {
 // Highlighting founders' combined experience and key residential/commercial milestones.
 export const stats = [
   { label: 'Combined Experience', value: '15+ Yrs' },
-  { label: 'Premium Homes', value: '25+' },        // Custom and turnkey homes built/sold
-  { label: 'Retail & Shops', value: '15+' },         // Shops, stores, and retail spaces
-  { label: 'Commercial Build', value: '120k SqFt' }, // Total commercial square footage built
+  { label: 'Projects Delivered', value: '50+' },
+  { label: 'Client Satisfaction', value: '100%' },
 ];
 
