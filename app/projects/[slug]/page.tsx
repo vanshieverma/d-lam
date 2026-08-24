@@ -73,6 +73,35 @@ export default function ProjectDetail({ params }: { params: { slug: string } }) 
           </p>
         </div>
       </Reveal>
+
+      {/* Media Gallery (Other Photos and Videos) */}
+      {(project.photos.length > 1 || (project.videos && project.videos.length > 0)) && (
+        <Reveal delay={0.25} direction="up" distance={16} className="mt-16">
+          <h3 className="font-display text-2xl font-semibold text-green dark:text-gold mb-8">Media Gallery</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Remaining Photos */}
+            {project.photos.slice(1).map((photo, i) => (
+              <div key={photo} className="relative aspect-square rounded-xl overflow-hidden shadow-sm border border-line dark:border-[#2D2A24]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photo} alt={`${project.name} Media ${i + 1}`} className="object-cover w-full h-full hover:scale-105 transition-transform duration-500" />
+              </div>
+            ))}
+            
+            {/* Videos */}
+            {project.videos?.map((video, i) => (
+              <div key={video} className="relative aspect-square rounded-xl overflow-hidden shadow-sm border border-line dark:border-[#2D2A24] bg-black flex items-center justify-center">
+                <video 
+                  src={video} 
+                  controls 
+                  playsInline
+                  preload="metadata"
+                  className="max-w-full max-h-full"
+                />
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      )}
     </main>
   );
 }

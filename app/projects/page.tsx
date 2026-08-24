@@ -1,32 +1,31 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { projects } from '@/data/projects';
+import { portfolioGallery, ongoingMedia } from '@/data/projects';
 import Reveal from '@/components/Reveal';
 import ImageReveal from '@/components/ImageReveal';
 
-const categories = ['All', 'Roads & Highway', 'Industrial Builds', 'Civil & Structural'];
+const categories = ['All', 'Residential', 'Office', 'Retail'];
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState('All');
 
-  // Filter logic
-  const filteredProjects = activeCategory === 'All'
-    ? projects
-    : projects.filter((project) => project.category === activeCategory);
+  // Filter logic for main gallery
+  const filteredGallery = activeCategory === 'All'
+    ? portfolioGallery
+    : portfolioGallery.filter((item) => item.category === activeCategory);
 
   return (
     <main className="max-w-6xl mx-auto px-8 py-20 min-h-[75vh]">
       {/* Title */}
       <div className="mb-10">
         <Reveal direction="down" distance={12}>
-          <div className="text-gold text-xs font-semibold uppercase tracking-widest mb-3">Our Work</div>
+          <div className="text-gold text-xs font-semibold uppercase tracking-widest mb-3">Portfolio</div>
         </Reveal>
         <Reveal delay={0.05} direction="up" distance={16}>
           <h1 className="font-display text-4xl font-semibold text-green">
-            Projects Portfolio
+            Completed Projects Gallery
           </h1>
         </Reveal>
       </div>
@@ -50,51 +49,88 @@ export default function Projects() {
         </div>
       </Reveal>
 
-      {/* Grid wrapper with layout animations */}
-      <motion.div layout className="grid md:grid-cols-3 gap-8">
+      {/* Main Gallery Grid */}
+      <motion.div layout className="grid md:grid-cols-3 gap-8 mb-32">
         <AnimatePresence mode="popLayout">
-          {filteredProjects.map((project, i) => (
+          {filteredGallery.map((item, i) => (
             <motion.div
               layout
-              key={project.slug}
+              key={item.id}
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="rounded-xl overflow-hidden border border-line dark:border-[#2D2A24] bg-surface dark:bg-[#1C1A16] shadow-sm hover:shadow-xl transition-shadow"
             >
-              <Link
-                href={`/projects/${project.slug}`}
-                className="rounded-lg overflow-hidden border border-line dark:border-[#2D2A24] bg-surface dark:bg-[#1C1A16] block hover:shadow-2xl hover:-translate-y-1 transition-all group duration-300 h-full"
-              >
-                <div className="relative overflow-hidden h-48">
-                  <ImageReveal
-                    src={project.photos[0]}
-                    alt={project.name}
-                    aspectClassName="aspect-[3/2] h-48"
-                    direction="left"
-                    delay={i * 0.04}
-                  />
+              <div className="relative overflow-hidden h-60">
+                <ImageReveal
+                  src={item.src}
+                  alt={item.title}
+                  aspectClassName="aspect-auto h-60"
+                  direction="left"
+                  delay={i * 0.04}
+                />
+              </div>
+              <div className="p-6">
+                <div className="text-gold text-[10px] font-bold uppercase tracking-widest mb-2">
+                  {item.category}
                 </div>
-                <div className="p-7">
-                  <div className="text-gold text-[10px] font-bold uppercase tracking-widest mb-2.5">
-                    {project.category}
-                  </div>
-                  <h2 className="font-display text-xl font-semibold text-green mb-2 group-hover:text-gold transition-colors">
-                    {project.name}
-                  </h2>
-                  <p className="text-muted text-sm line-clamp-2 leading-relaxed mb-4">
-                    {project.summary}
-                  </p>
-                  <div className="text-muted dark:text-[#9A907E] text-xs border-t border-line/45 dark:border-[#2D2A24]/60 pt-4 flex justify-between">
-                    <span>{project.location}</span>
-                    <span className="font-semibold text-gold">{project.status}</span>
-                  </div>
-                </div>
-              </Link>
+                <h2 className="font-display text-xl font-semibold text-green mb-2">
+                  {item.title}
+                </h2>
+                <p className="text-muted text-sm leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
             </motion.div>
           ))}
         </AnimatePresence>
       </motion.div>
+
+      {/* Ongoing / On Site Section */}
+      <div className="border-t border-line/80 pt-20 pb-10">
+        <Reveal direction="down" distance={12} className="mb-14 text-center md:text-left">
+          <h2 className="font-display text-3xl font-semibold text-green">View on Site</h2>
+          <p className="text-muted text-sm mt-1">Raw footage and active ongoing construction operations</p>
+        </Reveal>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {ongoingMedia.map((item, i) => (
+            <Reveal key={item.id} delay={i * 0.1} direction="up" distance={20}>
+              <div className="rounded-xl overflow-hidden border border-line dark:border-[#2D2A24] bg-bg dark:bg-[#101310] shadow-sm h-full flex flex-col">
+                <div className="relative aspect-video bg-black flex items-center justify-center overflow-hidden">
+                  {item.type === 'video' ? (
+                    <video 
+                      src={item.src} 
+                      className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity"
+                      autoPlay 
+                      loop 
+                      muted 
+                      playsInline
+                      preload="metadata"
+                    />
+                  ) : (
+                    <img 
+                      src={item.src} 
+                      alt={item.title}
+                      className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity hover:scale-105 duration-500"
+                      loading="lazy"
+                    />
+                  )}
+                  {/* Floating Badge */}
+                  <div className="absolute top-3 right-3 bg-red-600/90 text-white text-[9px] font-bold tracking-widest uppercase px-2 py-1 rounded backdrop-blur">
+                    Live Site
+                  </div>
+                </div>
+                <div className="p-5 flex-grow">
+                  <h3 className="font-display text-lg font-semibold text-green dark:text-gold mb-1.5">{item.title}</h3>
+                  <p className="text-muted text-sm leading-relaxed">{item.description}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
     </main>
   );
 }

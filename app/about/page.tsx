@@ -24,10 +24,10 @@ const coreValues = [
   },
 ];
 
-const milestones = [
-  { year: '2026', title: 'Incorporation & Launch', desc: 'D Lam Infra founded in Punjab, delivering bespoke custom villas and premium builder floor structures.' },
-  { year: '2027', title: 'Residential Scaling', desc: 'Expanding custom turnkey villa building services and commercial retail complexes across Mohali and Ludhiana.' },
-  { year: '2028', title: 'Market Leadership', desc: 'Establishing ourselves as the premier builder-floors developer and commercial space construction partner in Punjab.' },
+const advantages = [
+  { title: 'Uncompromising Quality', desc: 'We source premium-grade construction materials and enforce rigorous multi-stage quality checks across every structural phase.', icon: <ShieldCheck className="w-5 h-5 text-gold" /> },
+  { title: 'Absolute Transparency', desc: 'No hidden fees or surprise escalations. We provide detailed Bill of Quantities (BOQs) and maintain open financial communication.', icon: <Target className="w-5 h-5 text-gold" /> },
+  { title: 'Timely Execution', desc: 'Driven by experienced project managers and modern planning tools, our sites operate on strict schedules to ensure on-time project handover.', icon: <Milestone className="w-5 h-5 text-gold" /> },
 ];
 
 export default function About() {
@@ -49,8 +49,8 @@ export default function About() {
       <div className="grid md:grid-cols-[0.9fr_1.1fr] gap-16 items-center mb-28">
         <Reveal scale={true} duration={1.0}>
           <ImageReveal
-            src="/images/founder_team.jpg"
-            alt="D Lam Infra team reviewing blueprint plans"
+            src="/images/about_construction_site.jpg"
+            alt="D Lam Infra construction site"
             aspectClassName="aspect-[3/4]"
             direction="right"
           />
@@ -60,7 +60,7 @@ export default function About() {
           <div>
             <h2 className="font-display text-2xl font-semibold text-green mb-5">Our Story</h2>
             <p className="text-muted text-base leading-relaxed mb-5">
-              Founded in Punjab in August {company.foundedYear}, {company.name} represents a premium approach to regional residential and commercial construction. Although newly incorporated, our founders bring over 15+ years of combined experience in delivering high-end custom homes, builder floors, corporate offices, and local retail shops.
+              Incorporated on 14th August 2026, {company.legalName} (CIN: U68200PB2026PTC069396) represents a premium approach to regional residential and commercial construction. Although a newly registered entity, our founding directors, Amit Sharma and Daleep Kumar Sharma, bring over 15+ years of combined experience in delivering high-end custom homes, builder floors, corporate offices, and local retail shops.
             </p>
             <p className="text-muted text-base leading-relaxed">
               Our team combines deep expertise in structural safety and quality finishings with modern planning tools. Whether building a custom dream home on commission, creating ready-to-move builder floors for purchase, or constructing commercial shop complexes, we are committed to craftsmanship, transparency, and timely execution.
@@ -84,27 +84,22 @@ export default function About() {
         ))}
       </div>
 
-      {/* Timeline Section */}
+      {/* What Sets Us Apart */}
       <div className="border-t border-line/80 pt-20 pb-10">
         <Reveal direction="down" distance={12} className="mb-14 text-center md:text-left">
-          <h2 className="font-display text-3xl font-semibold text-green">Strategic Milestones</h2>
-          <p className="text-muted text-sm mt-1">Our path to engineering leadership</p>
+          <h2 className="font-display text-3xl font-semibold text-green">What Sets Us Apart</h2>
+          <p className="text-muted text-sm mt-1">Our commitment to excellence</p>
         </Reveal>
 
-        <div className="relative border-l border-line/80 dark:border-[#38423A] ml-4 md:ml-32 space-y-12">
-          {milestones.map((milestone, i) => (
-            <Reveal key={milestone.year} delay={i * 0.12} direction="left" distance={24} className="relative pl-8 md:pl-12">
-              {/* Dot */}
-              <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gold border-4 border-bg dark:border-[#101310]" />
-              
-              <div className="grid md:grid-cols-[100px_1fr] gap-2 md:gap-8 items-start">
-                <div className="font-display text-2xl font-bold text-gold md:text-right leading-none md:-ml-32 md:pr-8">
-                  {milestone.year}
+        <div className="grid md:grid-cols-3 gap-8">
+          {advantages.map((adv, i) => (
+            <Reveal key={adv.title} delay={i * 0.12} direction="up" distance={20}>
+              <div className="bg-bg/50 dark:bg-[#101310]/50 border border-line/60 dark:border-[#38423A]/60 rounded-xl p-8 h-full hover:bg-surface dark:hover:bg-[#1A1F1B] transition-colors">
+                <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mb-6">
+                  {adv.icon}
                 </div>
-                <div>
-                  <h4 className="text-lg font-semibold text-green mb-1.5">{milestone.title}</h4>
-                  <p className="text-muted text-sm max-w-2xl leading-relaxed">{milestone.desc}</p>
-                </div>
+                <h4 className="text-xl font-semibold text-green dark:text-gold mb-3">{adv.title}</h4>
+                <p className="text-muted text-sm leading-relaxed">{adv.desc}</p>
               </div>
             </Reveal>
           ))}

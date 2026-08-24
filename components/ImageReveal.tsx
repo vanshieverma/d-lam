@@ -75,6 +75,7 @@ export default function ImageReveal({
         <motion.img
           src={src}
           alt={alt}
+          loading="lazy"
           className="w-full h-full object-cover animate-float-slow"
           initial={{ scale: 1.15 }}
           whileInView={{ scale: 1 }}

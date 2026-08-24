@@ -58,9 +58,13 @@ export default function Nav() {
       }`}
     >
       <nav className="max-w-6xl mx-auto flex items-center justify-between px-8">
-        <Link href="/" className="font-display font-semibold text-2xl text-green dark:text-gold relative group">
-          {company.name}
-          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all duration-300 group-hover:w-full" />
+        <Link href="/" className="relative group flex items-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img 
+            src="/images/logo.svg" 
+            alt={`${company.name} Logo`} 
+            className="h-10 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          />
         </Link>
 
         {/* Desktop Nav Links */}
