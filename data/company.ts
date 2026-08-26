@@ -4,9 +4,9 @@ export const company = {
   legalName: 'D Lam Infra Private Limited',
   tagline: 'Crafting Premium Homes. Inspiring Commercial Spaces. Built to Last.',
   foundedYear: 2026,
-  phone: '+91 98765 43210',
+  phone: '+91 7814499044',
   email: 'dlaminfra01@gmail.com',
-  whatsapp: '919876543210',
+  whatsapp: '917814499044',
   address: 'Sx 1, Mahal Hospital Road, Ayali Khurad, South City, Ludhiana, Punjab, India, 142027',
   city: 'Ludhiana, Punjab',
   social: {
