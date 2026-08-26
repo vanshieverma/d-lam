@@ -12,7 +12,7 @@ export const company = {
   social: {
     instagram: 'https://www.instagram.com/dlaminfra?igsi=MTRkZWdsc2Z4aDVpbA==',
   },
-  web3FormsAccessKey: '', // Get a free access key from https://web3forms.com to enable real email notifications
+  web3FormsAccessKey: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || '',
 };
 
 // Stats bar on the homepage.

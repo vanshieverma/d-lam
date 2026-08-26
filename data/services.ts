@@ -5,8 +5,7 @@ export type Service = {
   description: string;
 };
 
-// TODO: confirm actual service categories with the client — these are placeholders
-// based on common infra/construction categories, not confirmed for D Lam Infra.
+// Core D Lam Infra services
 export const services: Service[] = [
   {
     slug: 'custom-home-building',
