@@ -231,9 +231,14 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-wider text-muted dark:text-[#B9C1BA] mb-1">Head Office</div>
-                  <span className="text-muted dark:text-[#B9C1BA] leading-relaxed block text-sm">
+                  <a 
+                    href={company.mapLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted dark:text-[#B9C1BA] hover:text-green dark:hover:text-gold transition-colors leading-relaxed block text-sm"
+                  >
                     {company.address}
-                  </span>
+                  </a>
                 </div>
               </li>
             </ul>
@@ -242,7 +247,7 @@ export default function Contact() {
           {/* Google Maps Embed */}
           <div className="relative aspect-video rounded-2xl overflow-hidden shadow-lg border border-line/70 dark:border-[#38423A] bg-surface">
             <iframe
-              src={`https://www.google.com/maps?q=${encodeURIComponent(company.address)}&output=embed`}
+              src={`https://www.google.com/maps?q=${encodeURIComponent(company.mapCoordinates || company.address)}&output=embed`}
               width="100%"
               height="100%"
               style={{ border: 0 }}
