@@ -11,6 +11,7 @@ import ThemeToggle from '@/components/ThemeToggle';
 import AmbientBackground from '@/components/AmbientBackground';
 
 import { company } from '@/data/company';
+import { Analytics } from "@vercel/analytics/next";
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         
         {/* Footer */}
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
