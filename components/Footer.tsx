@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-10 flex flex-col sm:flex-row justify-between items-center gap-4 sm:gap-3 text-muted dark:text-[#9A907E] text-sm text-center sm:text-left">
         <div className="flex items-center gap-2">
           <span>© {new Date().getFullYear()}</span>
-          <span className="font-semibold text-green dark:text-gold">{company.legalName}</span>
+          <span className="font-semibold text-green dark:text-gold">{company.legalName} (DLamInfra)</span>
         </div>
 
         <div className="flex items-center gap-5">

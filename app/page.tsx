@@ -66,12 +66,15 @@ export default function Home() {
             </Reveal>
             
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.15] text-green dark:text-gold mb-6">
+              <span className="block text-sm sm:text-base font-body font-bold text-gold uppercase tracking-wider mb-3">
+                D Lam Infra — Construction &amp; Infrastructure Company
+              </span>
               <TextReveal text={company.tagline} mode="load" delay={0.25} />
             </h1>
             
             <Reveal mode="load" delay={0.5} distance={16}>
               <p className="text-muted dark:text-[#B9C1BA] text-lg mb-9 max-w-lg leading-relaxed">
-                D Lam Infra constructs premium custom-designed houses, turnkey builder floors, corporate offices, and retail market shops across Punjab.
+                D Lam Infra Private Limited (DLamInfra) is a construction and infrastructure company based in Punjab. D Lam Infra provides custom home construction, turnkey builder floors, commercial office construction, and retail development services.
               </p>
             </Reveal>
             

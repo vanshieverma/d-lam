@@ -59,8 +59,9 @@ export default function Nav() {
       }`}
     >
       <nav className="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-8">
-        <Link href="/" className="relative group flex items-center">
+        <Link href="/" aria-label="D Lam Infra (DLamInfra) - Home" className="relative group flex items-center">
           <Logo className="h-9 sm:h-11 md:h-14 w-auto transition-transform duration-300 group-hover:scale-105" />
+          <span className="sr-only">D Lam Infra (DLamInfra)</span>
         </Link>
 
         {/* Desktop Nav Links */}
